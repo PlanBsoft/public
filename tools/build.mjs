@@ -5,6 +5,7 @@
 // 한 파일에 한·영·일을 다 넣고 ?lang= (없으면 기기 언어, 그 밖은 영어) 로 하나만 보여 줌.
 
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -12,9 +13,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GAME_REPO = path.resolve(process.argv[2] ?? path.join(ROOT, "..", "DungeonAndPuzzle"));
 const OUT = path.join(ROOT, "dungeonandpuzzle");
 const LANGS = ["ko", "en", "ja"];
-const ODDS_UPDATED = "2026-12-12";      // 확률이 바뀌면 이 날짜도 바꿀 것
+// 확률 기준일: 확률 페이지 내용 (날짜 뺀 것) 의 해시가 src/dungeonandpuzzle/odds-stamp.json 과 다르면 오늘 (한국 날짜) 로 바꾸고 저장.
+const STAMP = path.join(ROOT, "src/dungeonandpuzzle/odds-stamp.json");
+const DATE_MARK = "@@DATE@@";
+const todayKst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
 
 const read = p => JSON.parse(fs.readFileSync(p, "utf8"));
+// 괄호 부분은 줄을 나누지 않음 (한국어 keep-all 에서 "(" 만 윗줄에 남는 것 막기)
+const nowrapParen = s => s.replace(/([(（][^)）]*[)）])/g, '<span class="nw">$1</span>');
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 const L = read(path.join(ROOT, "src/dungeonandpuzzle/legal.json"));
@@ -206,21 +212,31 @@ function odds() {
             const n = pct3(S.normal[h.star - 1] / count(h.star));
             const e = pct3(S.epic[h.star - 1] / count(h.star));
             const el = pct3(S.epic[h.star - 1] / count(h.star, h.elem));
-            return `<tr><td class="l">${esc(name(h, l))}</td><td>${h.star}★</td><td>${esc(ELEM_NAME[h.elem][li])}</td><td>${n}</td><td>${e}</td><td>${el}</td></tr>`;
+            return `<tr><td class="l">${esc(name(h, l))}<small>${h.star}★ · ${esc(ELEM_NAME[h.elem][li])}</small></td><td>${n}</td><td>${e}</td><td>${el}</td></tr>`;
         }).join("\n");
         blocks[l] = `<h1>${esc(t.title)}</h1>
-<div class="meta">${esc(GAME[l])} · ${esc(t.updated)} ${ODDS_UPDATED}</div>
+<div class="meta">${esc(GAME[l])} · ${esc(t.updated)} ${DATE_MARK}</div>
 <h2>${esc(t.how)}</h2>
-<ul>${kinds.map(([k]) => `<li><b>${esc(t.k[k])}</b>: ${esc(t.desc[k])}</li>`).join("")}</ul>
+<ul>${kinds.map(([k]) => `<li><b>${esc(t.k[k])}</b>: ${nowrapParen(esc(t.desc[k]))}</li>`).join("")}</ul>
 <h2>${esc(t.byStar)}</h2>
 <div class="tbl"><table><tr><th>${esc(t.star)}</th>${kinds.map(([k]) => `<th>${esc(t.k[k])}</th>`).join("")}</tr>${starRows}</table></div>
 <h2>${esc(t.pity)}</h2>
 <ul>${t.pityLines.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
 <h2>${esc(t.byHero)}</h2>
 <ul>${t.heroNote.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-<div class="tbl"><table class="heroes"><tr><th class="l">${esc(t.hero)}</th><th>${esc(t.star)}</th><th>${esc(t.elem)}</th>${kinds.map(([k]) => `<th>${esc(t.k[k])}</th>`).join("")}</tr>
+<div class="tbl"><table class="heroes"><tr><th class="l">${esc(t.hero)}</th>${kinds.map(([k]) => `<th>${esc(t.k[k])}</th>`).join("")}</tr>
 ${heroRows}</table></div>`;
     }
+    // 기준일
+    const hash = crypto.createHash("sha256").update(JSON.stringify(blocks)).digest("hex");
+    let stamp = fs.existsSync(STAMP) ? read(STAMP) : {};
+    if (stamp.hash !== hash) {
+        stamp = { hash, date: todayKst() };
+        fs.writeFileSync(STAMP, JSON.stringify(stamp, null, 2) + "\n");
+        console.log(`확률 내용이 바뀜 → 기준일 ${stamp.date}`);
+    }
+    for (const l of LANGS)
+        blocks[l] = blocks[l].replace(DATE_MARK, stamp.date);
     page("odds", titles, blocks);
     return heroes.length;
 }

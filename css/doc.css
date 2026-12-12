@@ -36,3 +36,11 @@ th:first-child, td:first-child, .l { text-align:left; }
 tr:first-child th { border-bottom-color:#3a4252; }
 
 footer { margin-top:56px; border-top:1px solid var(--line); padding:24px 0 48px; color:var(--sub); font-size:0.85rem; }
+
+.nw { white-space:nowrap; }
+table.heroes td small { display:block; color:var(--sub); font-size:0.8rem; }
+@media (max-width:640px) {
+  table { font-size:0.85rem; }
+  th, td { padding:8px 6px; }
+  th { white-space:normal; overflow-wrap:normal; }
+}
