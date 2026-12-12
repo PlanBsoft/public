@@ -49,8 +49,9 @@
   .game .gname small { font-size:0.85rem; font-weight:600; color:var(--sub); margin-left:8px; }
   .game .desc { color:var(--sub); margin:0; }
   .info { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); font-size:0.92rem; }
+  .info .links { display:flex; flex-wrap:wrap; row-gap:4px; }
   .info .links a { text-decoration:none; font-weight:600; white-space:nowrap; }
-  .info .links a + a::before { content:"·"; color:var(--sub); margin:0 10px; font-weight:400; }
+  .info .links a:not(:last-child)::after { content:"·"; color:var(--sub); margin:0 10px; font-weight:400; }   /* 점은 앞 링크 끝에: 넘치면 링크 단위로 다음 줄, 줄 첫머리에 점 없음 */
   .info p { margin:10px 0 0; color:var(--sub); }
 
   .contact { margin-top:40px; color:var(--sub); }
