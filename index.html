@@ -19,18 +19,27 @@
   * { box-sizing:border-box; }
   body { margin:0; background:var(--bg); color:var(--text);
          font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","Segoe UI",Roboto,sans-serif;
-         line-height:1.7; word-break:keep-all; }
+         line-height:1.7; word-break:keep-all; overflow-x:hidden; }
   a { color:inherit; }
   .wrap { max-width:880px; margin:0 auto; padding:0 24px; }
 
   header { display:flex; align-items:center; justify-content:space-between; padding:28px 0 40px; }
-  .brand { display:flex; align-items:center; gap:10px; }
-  .brand img { height:34px; }
-  .brand .wm { height:22px; }
+  .brand { display:flex; align-items:center; gap:10px; min-width:0; flex:0 1 auto; }
+  .brand img { height:34px; flex:none; }
+  .brand .wm { height:auto; max-height:22px; width:auto; max-width:100%; min-width:0; flex:0 1 auto; object-fit:contain; }
   .lang { appearance:none; -webkit-appearance:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239aa3b2' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19'/%3E%3C/svg%3E") no-repeat left 11px center, var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa3b2' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;
           color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 32px 7px 34px; font:inherit; font-size:0.9rem; cursor:pointer; }
+  /* 좁은 화면 (카카오톡 글자 크게 포함): 맨 위 줄이 화면보다 넓어져 페이지 전체가 밀리지 않게 */
+  header { gap:12px; }
+  .lang { flex:none; }
+  @media (max-width:400px) {
+    .brand { gap:8px; }
+    .brand img { height:28px; }
+    .brand .wm { max-height:18px; }
+    .lang { font-size:0.82rem; padding:6px 26px 6px 30px; background-position:left 9px center, right 9px center; }
+  }
 
-  .game { display:grid; grid-template-columns:260px 1fr; background:var(--card); border:1px solid var(--line);
+  .game { display:grid; grid-template-columns:260px minmax(0,1fr); background:var(--card); border:1px solid var(--line);
           border-radius:16px; overflow:hidden; scroll-margin-top:24px; }
   .game .art { position:relative; background:url(img/hero.jpg) center/cover; min-height:400px; }
   .game .art img { display:none; position:absolute; left:50%; top:3%; transform:translateX(-50%); width:78%; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
@@ -49,7 +58,7 @@
   footer { margin-top:40px; border-top:1px solid var(--line); padding:24px 0 48px; color:var(--sub); font-size:0.85rem; }
 
   @media (max-width:640px) {
-    .game { grid-template-columns:1fr; }
+    .game { grid-template-columns:minmax(0,1fr); }
     .game .art { min-height:0; aspect-ratio:674/888; background:url(img/hero.jpg) 0 31%/100% auto no-repeat; }
     .game .art img { display:block; }
     .game .logo { display:none; }
