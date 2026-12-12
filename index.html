@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PlanBsoft</title>
+<meta name="description" content="PlanBsoft - 모바일 게임 개발사. 던전앤퍼즐.">
+<meta property="og:title" content="PlanBsoft">
+<meta property="og:description" content="던전앤퍼즐 · 블록을 맞춰 싸우는 던전 퍼즐 RPG">
+<meta property="og:image" content="https://planbsoft.com/img/hero.jpg">
+<meta property="og:url" content="https://planbsoft.com/">
+<link rel="icon" href="img/planbsoft_symbol.png">
+<style>
+  :root { --bg:#0f1218; --card:#171b24; --line:#262c38; --text:#eef1f5; --sub:#9aa3b2; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+         font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Hiragino Sans","Segoe UI",Roboto,sans-serif;
+         line-height:1.7; word-break:keep-all; }
+  a { color:inherit; }
+  .wrap { max-width:880px; margin:0 auto; padding:0 24px; }
+
+  header { display:flex; align-items:center; justify-content:space-between; padding:28px 0 40px; }
+  .brand { display:flex; align-items:center; gap:10px; }
+  .brand img { height:34px; }
+  .brand .wm { height:22px; }
+  .lang { appearance:none; -webkit-appearance:none; background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%239aa3b2' stroke-width='1.8'%3E%3Ccircle cx='12' cy='12' r='9.5'/%3E%3Cpath d='M2.5 12h19M12 2.5c2.8 3 2.8 16 0 19M12 2.5c-2.8 3-2.8 16 0 19'/%3E%3C/svg%3E") no-repeat left 11px center, var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%239aa3b2' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center;
+          color:var(--text); border:1px solid var(--line); border-radius:8px; padding:7px 32px 7px 34px; font:inherit; font-size:0.9rem; cursor:pointer; }
+
+  .game { display:grid; grid-template-columns:260px 1fr; background:var(--card); border:1px solid var(--line);
+          border-radius:16px; overflow:hidden; scroll-margin-top:24px; }
+  .game .art { position:relative; background:url(img/hero.jpg) center/cover; min-height:400px; }
+  .game .art img { display:none; position:absolute; left:50%; top:3%; transform:translateX(-50%); width:78%; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
+  .game .logo { width:280px; max-width:100%; margin-bottom:12px; }
+  .game .body { padding:32px; display:flex; flex-direction:column; justify-content:center; }
+  .game .desc { color:var(--sub); margin:0; }
+  .info { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); font-size:0.92rem; }
+  .info .links a { text-decoration:none; font-weight:600; }
+  .info .links a + a::before { content:"·"; color:var(--sub); margin:0 10px; font-weight:400; }
+  .info p { margin:10px 0 0; color:var(--sub); }
+
+  .contact { margin-top:40px; color:var(--sub); }
+  .contact a { color:var(--text); font-weight:700; }
+  footer { margin-top:40px; border-top:1px solid var(--line); padding:24px 0 48px; color:var(--sub); font-size:0.85rem; }
+
+  @media (max-width:640px) {
+    .game { grid-template-columns:1fr; }
+    .game .art { min-height:0; aspect-ratio:674/888; background:url(img/hero.jpg) 0 31%/100% auto no-repeat; }
+    .game .art img { display:block; }
+    .game .logo { display:none; }
+    .game .body { padding:28px 24px 24px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="./"><img src="img/planbsoft_symbol.png" alt=""><img class="wm" src="img/wordmark.png" alt="PlanBsoft"></a>
+    <select class="lang" aria-label="Language">
+      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
+    </select>
+  </header>
+
+  <section class="game" id="dungeonandpuzzle">
+    <div class="art"><img src="img/logo.png" alt="Dungeon &amp; Puzzle"></div>
+    <div class="body">
+      <img class="logo" src="img/logo.png" alt="Dungeon &amp; Puzzle">
+      <p class="desc" data-t="game"></p>
+      <div class="info">
+        <div class="links">
+          <a data-p="odds" data-t="odds"></a><a data-p="terms" data-t="terms"></a><a data-p="privacy" data-t="privacy"></a>
+        </div>
+        <p><span data-t="del"></span></p>
+      </div>
+    </div>
+  </section>
+
+  <p class="contact"><span data-t="mail"></span> <a href="mailto:contact@planbsoft.com">contact@planbsoft.com</a></p>
+
+  <footer>© 2026 PlanBsoft</footer>
+</div>
+
+<script>
+const T = {
+  ko: {
+    game: "블록을 맞춰 싸우는 던전 퍼즐 RPG. 영웅을 모으고 스킬을 키워 더 깊은 던전으로 내려가세요.",
+    odds: "확률 정보", terms: "이용약관", privacy: "개인정보 처리방침",
+    del: "계정 삭제: 게임 안 설정 > 로그인 연동 > 계정 삭제",
+    mail: "문의"
+  },
+  en: {
+    game: "A dungeon puzzle RPG where matching blocks is how you fight. Gather heroes, grow their skills and go deeper.",
+    odds: "Odds", terms: "Terms of Service", privacy: "Privacy Policy",
+    del: "Delete account: in the game, Settings > Linked Accounts > Delete Account",
+    mail: "Contact"
+  },
+  ja: {
+    game: "ブロックをそろえて戦うダンジョンパズルRPG。ヒーローを集め、スキルを育てて、より深いダンジョンへ。",
+    odds: "提供割合", terms: "利用規約", privacy: "プライバシーポリシー",
+    del: "アカウント削除: ゲーム内の 設定 > アカウント連携 > アカウント削除",
+    mail: "お問い合わせ"
+  }
+};
+const q = new URLSearchParams(location.search).get("lang");
+const nav = (navigator.language || "en").slice(0, 2);
+const L = T[q] ? q : (T[nav] ? nav : "en");
+document.documentElement.lang = L;
+document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[L][e.dataset.t]);
+document.querySelectorAll("[data-p]").forEach(e => e.href = `https://dungeonandpuzzle.planbsoft.com/${e.dataset.p}?lang=${L}`);
+const sel = document.querySelector(".lang");
+sel.value = L;
+sel.onchange = () => { location.search = "?lang=" + sel.value; };
+</script>
+</body>
+</html>
