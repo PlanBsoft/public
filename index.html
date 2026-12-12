@@ -105,7 +105,7 @@ const nav = (navigator.language || "en").slice(0, 2);
 const L = T[q] ? q : (T[nav] ? nav : "en");
 document.documentElement.lang = L;
 document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[L][e.dataset.t]);
-document.querySelectorAll("[data-p]").forEach(e => e.href = `https://dungeonandpuzzle.planbsoft.com/${e.dataset.p}?lang=${L}`);
+document.querySelectorAll("[data-p]").forEach(e => e.href = `dungeonandpuzzle/${e.dataset.p}?lang=${L}`);
 const sel = document.querySelector(".lang");
 sel.value = L;
 sel.onchange = () => { location.search = "?lang=" + sel.value; };
