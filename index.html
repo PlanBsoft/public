@@ -32,9 +32,11 @@
   .game .art img { display:none; position:absolute; left:50%; top:3%; transform:translateX(-50%); width:78%; filter:drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
   .game .logo { width:280px; max-width:100%; margin-bottom:12px; }
   .game .body { padding:32px; display:flex; flex-direction:column; justify-content:center; }
+  .game .gname { font-size:1.25rem; margin:0 0 6px; letter-spacing:-0.01em; }
+  .game .gname small { font-size:0.85rem; font-weight:600; color:var(--sub); margin-left:8px; }
   .game .desc { color:var(--sub); margin:0; }
   .info { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); font-size:0.92rem; }
-  .info .links a { text-decoration:none; font-weight:600; }
+  .info .links a { text-decoration:none; font-weight:600; white-space:nowrap; }
   .info .links a + a::before { content:"·"; color:var(--sub); margin:0 10px; font-weight:400; }
   .info p { margin:10px 0 0; color:var(--sub); }
 
@@ -64,17 +66,18 @@
     <div class="art"><img src="img/logo.png" alt="Dungeon &amp; Puzzle"></div>
     <div class="body">
       <img class="logo" src="img/logo.png" alt="Dungeon &amp; Puzzle">
-      <p class="desc" data-t="game"></p>
+      <h2 class="gname"><span data-t="name">Dungeon&amp;Puzzle</span><small class="en"> Dungeon&amp;Puzzle</small></h2>
+      <p class="desc" data-t="game">A dungeon puzzle RPG where matching blocks is how you fight. Gather heroes, grow their skills and go deeper.</p>
       <div class="info">
         <div class="links">
-          <a data-p="odds" data-t="odds"></a><a data-p="terms" data-t="terms"></a><a data-p="privacy" data-t="privacy"></a>
+          <a href="dungeonandpuzzle/odds" data-p="odds" data-t="odds">Odds</a><a href="dungeonandpuzzle/terms" data-p="terms" data-t="terms">Terms of Service</a><a href="dungeonandpuzzle/privacy" data-p="privacy" data-t="privacy">Privacy Policy</a>
         </div>
-        <p><span data-t="del"></span></p>
+        <p><span data-t="del">Delete account: in the game, Settings &gt; Linked Accounts &gt; Delete Account</span></p>
       </div>
     </div>
   </section>
 
-  <p class="contact"><span data-t="mail"></span> <a href="mailto:contact@planbsoft.com">contact@planbsoft.com</a></p>
+  <p class="contact"><span data-t="mail">Contact</span> <a href="mailto:contact@planbsoft.com">contact@planbsoft.com</a></p>
 
   <footer>© 2026 PlanBsoft</footer>
 </div>
@@ -82,18 +85,21 @@
 <script>
 const T = {
   ko: {
+    name: "던전앤퍼즐",
     game: "블록을 맞춰 싸우는 던전 퍼즐 RPG. 영웅을 모으고 스킬을 키워 더 깊은 던전으로 내려가세요.",
     odds: "확률 정보", terms: "이용약관", privacy: "개인정보 처리방침",
     del: "계정 삭제: 게임 안 설정 > 로그인 연동 > 계정 삭제",
     mail: "문의"
   },
   en: {
+    name: "Dungeon&Puzzle",
     game: "A dungeon puzzle RPG where matching blocks is how you fight. Gather heroes, grow their skills and go deeper.",
     odds: "Odds", terms: "Terms of Service", privacy: "Privacy Policy",
     del: "Delete account: in the game, Settings > Linked Accounts > Delete Account",
     mail: "Contact"
   },
   ja: {
+    name: "ダンジョン&パズル",
     game: "ブロックをそろえて戦うダンジョンパズルRPG。ヒーローを集め、スキルを育てて、より深いダンジョンへ。",
     odds: "提供割合", terms: "利用規約", privacy: "プライバシーポリシー",
     del: "アカウント削除: ゲーム内の 設定 > アカウント連携 > アカウント削除",
@@ -105,6 +111,7 @@ const nav = (navigator.language || "en").slice(0, 2);
 const L = T[q] ? q : (T[nav] ? nav : "en");
 document.documentElement.lang = L;
 document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[L][e.dataset.t]);
+if (L === "en") document.querySelector(".gname .en").remove();
 document.querySelectorAll("[data-p]").forEach(e => e.href = `dungeonandpuzzle/${e.dataset.p}?lang=${L}`);
 const sel = document.querySelector(".lang");
 sel.value = L;
