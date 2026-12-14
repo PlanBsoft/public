@@ -24,7 +24,8 @@ header { gap:12px; }
 }
 
 [data-lang] { display:none; }
-html[data-l="ko"] [data-lang="ko"], html[data-l="en"] [data-lang="en"], html[data-l="ja"] [data-lang="ja"] { display:block; }
+html[data-l="ko"] [data-lang="ko"], html[data-l="en"] [data-lang="en"], html[data-l="ja"] [data-lang="ja"],
+html[data-l="zh-TW"] [data-lang="zh-TW"], html[data-l="zh-CN"] [data-lang="zh-CN"], html[data-l="es"] [data-lang="es"] { display:block; }
 html:not([data-l]) [data-lang="en"] { display:block; }
 
 nav.docs { display:flex; flex-wrap:wrap; row-gap:4px; font-size:0.9rem; padding-bottom:16px; border-bottom:1px solid var(--line); }
