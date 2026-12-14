@@ -13,6 +13,8 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const GAME_REPO = path.resolve(process.argv[2] ?? path.join(ROOT, "..", "DungeonAndPuzzle"));
 const OUT = path.join(ROOT, "dungeonandpuzzle");
+// 2026-12-14: css 가 바뀌면 주소도 바뀌게 (브라우저가 예전 css 를 10분 들고 있어 새 언어가 안 보였음)
+const CSS_V = crypto.createHash("sha1").update(fs.readFileSync(path.join(ROOT, "css/doc.css"))).digest("hex").slice(0, 8);
 const LANGS = ["ko", "en", "ja", "zh-TW", "zh-CN", "es"];
 const LANG_NAME = { ko: "한국어", en: "English", ja: "日本語", "zh-TW": "繁體中文", "zh-CN": "简体中文", es: "Español" };
 // 확률 기준일: 확률 페이지 내용 (날짜 뺀 것) 의 해시가 src/dungeonandpuzzle/odds-stamp.json 과 다르면 오늘 (한국 날짜) 로 바꾸고 저장.
@@ -61,7 +63,7 @@ ${blocks[l]}
   document.title = T[l];
 })();
 </script>
-<link rel="stylesheet" href="../css/doc.css">
+<link rel="stylesheet" href="../css/doc.css?v=${CSS_V}">
 </head>
 <body>
 <div class="wrap">
