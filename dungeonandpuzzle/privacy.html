@@ -7,9 +7,10 @@
 <link rel="icon" href="../img/planbsoft_symbol.png">
 <script>
 (function () {
-  var T = {"ko":"개인정보 처리방침 · 던전앤퍼즐","en":"Privacy Policy · Dungeon&Puzzle","ja":"プライバシーポリシー · ダンジョン&パズル"};
+  var T = {"ko":"개인정보 처리방침 · 던전앤퍼즐","en":"Privacy Policy · Dungeon&Puzzle","ja":"プライバシーポリシー · ダンジョン&パズル","zh-TW":"隱私權政策 · 地城&拼圖","zh-CN":"隐私政策 · 地下城&拼图","es":"Política de privacidad · Dungeon&Puzzle"};
   var q = new URLSearchParams(location.search).get("lang");
-  var n = (navigator.language || "en").slice(0, 2);
+  var nl = navigator.language || "en";
+  var n = /^zh-(TW|HK|MO|Hant)/i.test(nl) ? "zh-TW" : /^zh/i.test(nl) ? "zh-CN" : nl.slice(0, 2);
   var l = T[q] ? q : (T[n] ? n : "en");
   document.documentElement.lang = l;
   document.documentElement.dataset.l = l;
@@ -23,7 +24,7 @@
   <header>
     <a class="brand" href="../"><img src="../img/planbsoft_symbol.png" alt=""><img class="wm" src="../img/wordmark.png" alt="PlanBsoft"></a>
     <select class="lang" aria-label="Language">
-      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
+      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="es">Español</option>
     </select>
   </header>
 <div data-lang="ko">
@@ -76,6 +77,57 @@
 <h2>9. 安全管理措置</h2><p>すべての通信は暗号化（HTTPS）され、Appleリフレッシュトークンはサーバーで別途暗号化して保管します。データベースへのアクセスは運営者に限ります。</p>
 <h2>10. お問い合わせ</h2><p>個人情報保護責任者：planbsoft・メール：contact@planbsoft.com</p>
 <h2>11. 変更</h2><p>本ポリシーを変更する場合は、施行の7日前までにゲーム内のお知らせまたは本ページでお知らせします。</p>
+</div>
+<div data-lang="zh-TW">
+<nav class="docs"><a href="odds?lang=zh-TW">機率資訊</a><a href="terms?lang=zh-TW">服務條款</a></nav>
+<h1>隱私權政策</h1>
+<div class="meta">地城&amp;拼圖 · 施行日 2026-12-11</div>
+<p>planbsoft（以下稱「我們」）營運《地城&amp;拼圖》（以下稱「本遊戲」），並依照本政策處理你的個人資料。</p>
+<h2>1. 我們處理的資料</h2><ul><li>遊戲帳號：帳號ID（6個字元）、登入識別碼（Firebase 帳號ID）、暱稱</li><li>綁定登入時：Google 或 Apple 帳號的唯一識別碼與電子郵件地址（若選擇 Apple 的「隱藏我的電子郵件」，則為 Apple 產生的轉寄地址）</li><li>綁定 Apple 登入時：Apple 核發的更新權杖（加密儲存）</li><li>遊戲紀錄：進度、道具與貨幣、襲擊隊伍與戰鬥紀錄、郵件領取紀錄、購買紀錄</li><li>自動收集：IP位址與請求紀錄（伺服器安全紀錄）、廣告識別碼（觀看廣告時由廣告服務收集）</li><li>聯絡我們時：你的電子郵件地址與內容，以及郵件中附帶的帳號ID、App版本、裝置型號與作業系統版本</li></ul>
+<h2>2. 使用目的</h2><ul><li>建立帳號、登入，以及在多台裝置上延續同一帳號</li><li>儲存遊戲進度、發放道具，以及與其他玩家進行襲擊配對</li><li>防止濫用並維護伺服器安全</li><li>回覆問題與傳送通知</li><li>Apple 更新權杖：僅在你刪除帳號或解除 Apple 綁定時，用於要求 Apple 撤銷存取權</li></ul>
+<h2>3. 保存與刪除</h2><p>我們會保存你的資料直到你刪除帳號。刪除時，我們會立即清除遊戲紀錄、暱稱與登入綁定，且無法復原。Apple 權杖會在要求 Apple 撤銷後清除。為避免帳號ID被重複使用，只保留帳號ID及其建立時間，且不會與任何其他資料連結。</p><p>伺服器安全紀錄會在服務供應商的保存期限（最長數週）後自動刪除。聯絡用電子郵件會在回覆後一年刪除。</p><p>法律規定必須保存的資料，會在規定期間內分開保存。</p>
+<h2>4. 提供給第三方</h2><p>除法律要求外，我們不會出售或提供你的個人資料給第三方。</p>
+<h2>5. 服務供應商與跨境傳輸</h2><p>我們使用以下公司營運本遊戲。你的資料可能儲存在你所在國家以外（例如美國）的伺服器上。資料會在你使用本遊戲時透過網路傳送，並保存至你刪除帳號為止，或依各公司的保存期限保存。</p><ul><li>Google LLC（美國）：登入與帳號管理（Firebase Authentication）、Google 登入、廣告（AdMob）</li><li>Cloudflare, Inc.（美國）：遊戲伺服器與資料庫</li><li>Apple Inc.（美國）：透過 Apple 登入</li></ul><p>若你不希望資料被傳輸，可以刪除帳號，但將無法再遊玩本遊戲。</p>
+<h2>6. 廣告</h2><p>獎勵廣告由 Google AdMob 提供，AdMob 可能使用你的廣告識別碼來顯示廣告。你可以在裝置設定中重設廣告識別碼或關閉個人化廣告。</p>
+<h2>7. 你的權利</h2><ul><li>你可以在遊戲內查看帳號ID與登入綁定，並變更暱稱。</li><li>刪除帳號：設定 → 登入綁定 → 刪除帳號。刪除會立即生效。</li><li>其他查閱、更正、刪除或停止處理個人資料的請求，請透過下方聯絡方式與我們聯繫，我們會儘速回覆。</li></ul>
+<h2>8. 兒童</h2><p>未滿14歲（或你所在國家規定的年齡）的兒童，需取得父母或監護人的同意才能使用本遊戲。若我們得知在未取得同意的情況下收集了資料，將予以刪除。</p>
+<h2>9. 安全</h2><p>所有通訊皆經過加密（HTTPS），Apple 更新權杖在伺服器上另外加密。資料庫的存取權僅限營運者。</p>
+<h2>10. 聯絡方式</h2><p>個人資料保護負責人：planbsoft · 電子郵件：contact@planbsoft.com</p>
+<h2>11. 政策變更</h2><p>若變更本政策，我們會在生效至少7天前於遊戲內或本頁面公告。</p>
+</div>
+<div data-lang="zh-CN">
+<nav class="docs"><a href="odds?lang=zh-CN">概率信息</a><a href="terms?lang=zh-CN">服务条款</a></nav>
+<h1>隐私政策</h1>
+<div class="meta">地下城&amp;拼图 · 施行日 2026-12-11</div>
+<p>planbsoft（以下称“我们”）运营《地下城&amp;拼图》（以下称“本游戏”），并依照本政策处理你的个人信息。</p>
+<h2>1. 我们处理的信息</h2><ul><li>游戏账号：账号ID（6个字符）、登录标识符（Firebase 账号ID）、昵称</li><li>绑定登录时：Google 或 Apple 账号的唯一标识符与电子邮件地址（若选择 Apple 的“隐藏我的电子邮件”，则为 Apple 生成的转发地址）</li><li>绑定 Apple 登录时：Apple 签发的刷新令牌（加密保存）</li><li>游戏记录：进度、道具与货币、袭击队伍与战斗记录、邮件领取记录、购买记录</li><li>自动收集：IP地址与请求记录（服务器安全记录）、广告标识符（观看广告时由广告服务收集）</li><li>联系我们时：你的电子邮件地址与内容，以及邮件中附带的账号ID、App版本、设备型号与操作系统版本</li></ul>
+<h2>2. 使用目的</h2><ul><li>建立账号、登录，以及在多台设备上延续同一账号</li><li>保存游戏进度、发放道具，以及与其他玩家进行袭击配对</li><li>防止滥用并维护服务器安全</li><li>回复问题与发送通知</li><li>Apple 刷新令牌：仅在你删除账号或解除 Apple 绑定时，用于要求 Apple 撤销访问权</li></ul>
+<h2>3. 保存与删除</h2><p>我们会保存你的信息直到你删除账号。删除时，我们会立即清除游戏记录、昵称与登录绑定，且无法恢复。Apple 令牌会在要求 Apple 撤销后清除。为避免账号ID被重复使用，只保留账号ID及其建立时间，且不会与任何其他信息关联。</p><p>服务器安全记录会在服务提供商的保存期限（最长数周）后自动删除。联系用电子邮件会在回复后一年删除。</p><p>法律规定必须保存的信息，会在规定期间内分开保存。</p>
+<h2>4. 提供给第三方</h2><p>除法律要求外，我们不会出售或提供你的个人信息给第三方。</p>
+<h2>5. 服务提供商与跨境传输</h2><p>我们使用以下公司运营本游戏。你的信息可能保存在你所在国家以外（例如美国）的服务器上。信息会在你使用本游戏时通过网络发送，并保存至你删除账号为止，或依各公司的保存期限保存。</p><ul><li>Google LLC（美国）：登录与账号管理（Firebase Authentication）、Google 登录、广告（AdMob）</li><li>Cloudflare, Inc.（美国）：游戏服务器与数据库</li><li>Apple Inc.（美国）：通过 Apple 登录</li></ul><p>若你不希望信息被传输，可以删除账号，但将无法再游玩本游戏。</p>
+<h2>6. 广告</h2><p>奖励广告由 Google AdMob 提供，AdMob 可能使用你的广告标识符来显示广告。你可以在设备设置中重置广告标识符或关闭个性化广告。</p>
+<h2>7. 你的权利</h2><ul><li>你可以在游戏内查看账号ID与登录绑定，并变更昵称。</li><li>删除账号：设置 → 登录绑定 → 删除账号。删除会立即生效。</li><li>其他查阅、更正、删除或停止处理个人信息的请求，请通过下方联系方式与我们联系，我们会尽快回复。</li></ul>
+<h2>8. 儿童</h2><p>未满14岁（或你所在国家规定的年龄）的儿童，需取得父母或监护人的同意才能使用本游戏。若我们得知在未取得同意的情况下收集了信息，将予以删除。</p>
+<h2>9. 安全</h2><p>所有通信皆经过加密（HTTPS），Apple 刷新令牌在服务器上另外加密。数据库的访问权仅限运营者。</p>
+<h2>10. 联系方式</h2><p>个人信息保护负责人：planbsoft · 电子邮件：contact@planbsoft.com</p>
+<h2>11. 政策变更</h2><p>若变更本政策，我们会在生效至少7天前于游戏内或本页面公告。</p>
+</div>
+<div data-lang="es">
+<nav class="docs"><a href="odds?lang=es">Probabilidades</a><a href="terms?lang=es">Términos del servicio</a></nav>
+<h1>Política de privacidad</h1>
+<div class="meta">Dungeon&amp;Puzzle · Fecha de entrada en vigor 2026-12-11</div>
+<p>planbsoft (&quot;nosotros&quot;) opera Dungeon&amp;Puzzle (el &quot;Juego&quot;) y trata tu información personal como se describe en esta política.</p>
+<h2>1. Información que tratamos</h2><ul><li>Cuenta del juego: ID de cuenta (6 caracteres), identificador de inicio de sesión (ID de cuenta de Firebase), apodo</li><li>Si vinculas un inicio de sesión: el identificador único y la dirección de correo de tu cuenta de Google o Apple (si eliges &quot;Ocultar mi correo&quot; de Apple, la dirección de reenvío que crea Apple)</li><li>Si vinculas el inicio de sesión con Apple: el token de actualización emitido por Apple, guardado cifrado</li><li>Registros del juego: progreso, objetos y monedas, equipos de asalto y registros de combate, registros de correo recibido, registros de compras</li><li>Recopilado automáticamente: dirección IP y registros de solicitudes (registros de seguridad del servidor), identificador de publicidad (lo recopila el servicio de anuncios cuando ves anuncios)</li><li>Cuando nos contactas: tu dirección de correo y tu mensaje, además del ID de cuenta, la versión de la app, el modelo del dispositivo y la versión del sistema operativo incluidos en el correo</li></ul>
+<h2>2. Finalidades</h2><ul><li>Crear cuentas, iniciar sesión y continuar la misma cuenta en varios dispositivos</li><li>Guardar el progreso del juego, entregar objetos y emparejar asaltos con otros jugadores</li><li>Prevenir abusos y mantener la seguridad del servidor</li><li>Responder consultas y enviar avisos</li><li>Token de actualización de Apple: solo se usa para pedir a Apple que revoque el acceso cuando eliminas tu cuenta o desvinculas Apple</li></ul>
+<h2>3. Conservación y eliminación</h2><p>Conservamos tu información hasta que elimines tu cuenta. Al eliminarla, borramos de inmediato tus registros del juego, tu apodo y tus inicios de sesión vinculados, y no se puede deshacer. El token de Apple se borra después de pedir a Apple que lo revoque. Solo conservamos el ID de cuenta y su fecha de creación para que el ID nunca se reutilice; no se vinculan con ninguna otra información.</p><p>Los registros de seguridad del servidor se eliminan automáticamente tras el período de conservación del proveedor (unas semanas como máximo). Los correos de consulta se eliminan un año después de responderlos.</p><p>La información que la ley nos obliga a conservar se guarda por separado durante el período exigido.</p>
+<h2>4. Cesión a terceros</h2><p>No vendemos ni cedemos tu información personal a terceros, salvo cuando lo exija la ley.</p>
+<h2>5. Proveedores de servicios y transferencia internacional</h2><p>Usamos las empresas siguientes para operar el Juego. Tu información puede guardarse en sus servidores fuera de tu país (por ejemplo, en Estados Unidos). Se envía por la red mientras usas el Juego y se conserva hasta que elimines tu cuenta o durante el período de conservación de cada empresa.</p><ul><li>Google LLC (EE. UU.): inicio de sesión y gestión de cuentas (Firebase Authentication), inicio de sesión con Google, anuncios (AdMob)</li><li>Cloudflare, Inc. (EE. UU.): servidor del juego y base de datos</li><li>Apple Inc. (EE. UU.): inicio de sesión con Apple</li></ul><p>Si no deseas esta transferencia, puedes eliminar tu cuenta, pero ya no podrás jugar.</p>
+<h2>6. Publicidad</h2><p>Los anuncios con recompensa los proporciona Google AdMob, que puede usar tu identificador de publicidad para mostrar anuncios. Puedes restablecer el identificador de publicidad o desactivar los anuncios personalizados en los ajustes de tu dispositivo.</p>
+<h2>7. Tus derechos</h2><ul><li>Puedes ver tu ID de cuenta y tus inicios de sesión vinculados en el Juego, y cambiar tu apodo.</li><li>Eliminar tu cuenta: Ajustes → Cuentas vinculadas → Eliminar cuenta. La eliminación es inmediata.</li><li>Para otras solicitudes de acceso, rectificación, eliminación o cese del tratamiento de tu información, contáctanos abajo. Responderemos sin demora.</li></ul>
+<h2>8. Menores</h2><p>Los menores de 14 años (o de la edad que exija tu país) necesitan el consentimiento de su madre, padre o tutor para usar el Juego. Si sabemos que recopilamos información sin ese consentimiento, la eliminaremos.</p>
+<h2>9. Seguridad</h2><p>Todas las comunicaciones están cifradas (HTTPS) y los tokens de actualización de Apple se cifran además en el servidor. El acceso a la base de datos está limitado al operador.</p>
+<h2>10. Contacto</h2><p>Responsable de privacidad: planbsoft · Correo: contact@planbsoft.com</p>
+<h2>11. Cambios</h2><p>Si cambiamos esta política, lo anunciaremos en el Juego o en esta página al menos 7 días antes de que entre en vigor.</p>
 </div>
   <footer>© 2026 PlanBsoft</footer>
 </div>

@@ -7,9 +7,10 @@
 <link rel="icon" href="../img/planbsoft_symbol.png">
 <script>
 (function () {
-  var T = {"ko":"이용약관 · 던전앤퍼즐","en":"Terms of Service · Dungeon&Puzzle","ja":"利用規約 · ダンジョン&パズル"};
+  var T = {"ko":"이용약관 · 던전앤퍼즐","en":"Terms of Service · Dungeon&Puzzle","ja":"利用規約 · ダンジョン&パズル","zh-TW":"服務條款 · 地城&拼圖","zh-CN":"服务条款 · 地下城&拼图","es":"Términos del servicio · Dungeon&Puzzle"};
   var q = new URLSearchParams(location.search).get("lang");
-  var n = (navigator.language || "en").slice(0, 2);
+  var nl = navigator.language || "en";
+  var n = /^zh-(TW|HK|MO|Hant)/i.test(nl) ? "zh-TW" : /^zh/i.test(nl) ? "zh-CN" : nl.slice(0, 2);
   var l = T[q] ? q : (T[n] ? n : "en");
   document.documentElement.lang = l;
   document.documentElement.dataset.l = l;
@@ -23,7 +24,7 @@
   <header>
     <a class="brand" href="../"><img src="../img/planbsoft_symbol.png" alt=""><img class="wm" src="../img/wordmark.png" alt="PlanBsoft"></a>
     <select class="lang" aria-label="Language">
-      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
+      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="es">Español</option>
     </select>
   </header>
 <div data-lang="ko">
@@ -73,6 +74,54 @@
 <h2>8. 責任の制限</h2><p>運営者は、天災や通信障害など運営者が防げない事由による損害、利用者の責任による損害については責任を負いません。ただし、運営者の故意または重大な過失による損害はこの限りではありません。</p>
 <h2>9. 規約の変更</h2><p>本規約を変更する場合は、施行の7日前まで（利用者に不利な変更は30日前まで）にゲーム内のお知らせまたは本ページでお知らせします。変更後も本ゲームを利用した場合、変更後の規約に同意したものとみなします。</p>
 <h2>10. 準拠法と連絡先</h2><p>本規約は大韓民国の法律に準拠します。</p><p>運営者：planbsoft・メール：contact@planbsoft.com</p>
+</div>
+<div data-lang="zh-TW">
+<nav class="docs"><a href="odds?lang=zh-TW">機率資訊</a><a href="privacy?lang=zh-TW">隱私權政策</a></nav>
+<h1>服務條款</h1>
+<div class="meta">地城&amp;拼圖 · 施行日 2026-12-11</div>
+<p>本條款規定使用 planbsoft（以下稱「我們」）提供的《地城&amp;拼圖》（以下稱「本遊戲」）的條件。使用本遊戲即表示你同意本條款。</p>
+<h2>1. 帳號</h2><ul><li>首次開始本遊戲時會建立訪客帳號。更換裝置或刪除App後，訪客帳號將無法復原，請綁定 Google 或 Apple 登入。</li><li>帳號僅限本人使用，不得出售或出借。</li><li>未滿14歲（或你所在國家規定的年齡）的兒童，需取得父母或監護人的同意。</li></ul>
+<h2>2. 虛擬物品</h2><ul><li>寶石、金幣、道具、英雄等遊戲內貨幣與物品（以下稱「虛擬物品」）僅為在本遊戲內使用的授權，不具現金價值，不能兌換金錢，也不能轉移到其他帳號。</li><li>不得在本遊戲外買賣虛擬物品。</li></ul>
+<h2>3. 付款與退款</h2><p>付費商品的付款與退款依照你下載App的商店（App Store 或 Google Play）政策辦理。已退款的付款所獲得的虛擬物品可能會被收回。</p>
+<h2>4. 禁止行為</h2><ul><li>利用程式錯誤，或使用未經授權的程式（外掛、修改、巨集等）</li><li>干擾伺服器或其他玩家</li><li>使用他人帳號或冒充營運者</li><li>含有辱罵、歧視、猥褻或侵害他人權利內容的暱稱</li><li>以金錢或其他價值交易虛擬物品或帳號</li></ul>
+<h2>5. 使用限制</h2><p>發現禁止行為時，我們可能給予警告、收回虛擬物品、停止使用或關閉帳號。如有異議，請透過下方聯絡方式與我們聯繫。</p>
+<h2>6. 刪除帳號</h2><p>你可以隨時在「設定 → 登入綁定 → 刪除帳號」刪除帳號。刪除會立即生效，進度與虛擬物品（包含購買的）都無法復原。</p>
+<h2>7. 服務變更與終止</h2><p>我們可能變更本遊戲或暫停服務進行維護。若終止服務，我們會在30天前於遊戲內公告。</p>
+<h2>8. 責任限制</h2><p>除因我們的故意或重大過失所造成的損失外，對於不可抗力事件（如天災、網路故障）或因你本身過失所造成的損失，我們不負責任。本條款不限制你依所在國家消費者保護法律所享有的權利。</p>
+<h2>9. 條款變更</h2><p>若變更本條款，我們會在至少7天前（對你不利的變更為30天前）於遊戲內或本頁面公告。變更後繼續使用本遊戲，即表示你同意新條款。</p>
+<h2>10. 準據法與聯絡方式</h2><p>本條款以大韓民國法律為準據法。</p><p>營運者：planbsoft · 電子郵件：contact@planbsoft.com</p>
+</div>
+<div data-lang="zh-CN">
+<nav class="docs"><a href="odds?lang=zh-CN">概率信息</a><a href="privacy?lang=zh-CN">隐私政策</a></nav>
+<h1>服务条款</h1>
+<div class="meta">地下城&amp;拼图 · 施行日 2026-12-11</div>
+<p>本条款规定使用 planbsoft（以下称“我们”）提供的《地下城&amp;拼图》（以下称“本游戏”）的条件。使用本游戏即表示你同意本条款。</p>
+<h2>1. 账号</h2><ul><li>首次开始本游戏时会建立访客账号。更换设备或删除App后，访客账号将无法恢复，请绑定 Google 或 Apple 登录。</li><li>账号仅限本人使用，不得出售或出借。</li><li>未满14岁（或你所在国家规定的年龄）的儿童，需取得父母或监护人的同意。</li></ul>
+<h2>2. 虚拟物品</h2><ul><li>宝石、金币、道具、英雄等游戏内货币与物品（以下称“虚拟物品”）仅为在本游戏内使用的授权，不具现金价值，不能兑换金钱，也不能转移到其他账号。</li><li>不得在本游戏外买卖虚拟物品。</li></ul>
+<h2>3. 付款与退款</h2><p>付费商品的付款与退款依照你下载App的商店（App Store 或 Google Play）政策办理。已退款的付款所获得的虚拟物品可能会被收回。</p>
+<h2>4. 禁止行为</h2><ul><li>利用程序错误，或使用未经授权的程序（外挂、修改、宏等）</li><li>干扰服务器或其他玩家</li><li>使用他人账号或冒充运营者</li><li>含有辱骂、歧视、猥亵或侵害他人权利内容的昵称</li><li>以金钱或其他价值交易虚拟物品或账号</li></ul>
+<h2>5. 使用限制</h2><p>发现禁止行为时，我们可能给予警告、收回虚拟物品、停止使用或关闭账号。如有异议，请通过下方联系方式与我们联系。</p>
+<h2>6. 删除账号</h2><p>你可以随时在“设置 → 登录绑定 → 删除账号”删除账号。删除会立即生效，进度与虚拟物品（包含购买的）都无法恢复。</p>
+<h2>7. 服务变更与终止</h2><p>我们可能变更本游戏或暂停服务进行维护。若终止服务，我们会在30天前于游戏内公告。</p>
+<h2>8. 责任限制</h2><p>除因我们的故意或重大过失所造成的损失外，对于不可抗力事件（如天灾、网络故障）或因你本身过失所造成的损失，我们不负责任。本条款不限制你依所在国家消费者保护法律所享有的权利。</p>
+<h2>9. 条款变更</h2><p>若变更本条款，我们会在至少7天前（对你不利的变更为30天前）于游戏内或本页面公告。变更后继续使用本游戏，即表示你同意新条款。</p>
+<h2>10. 适用法律与联系方式</h2><p>本条款适用大韩民国法律。</p><p>运营者：planbsoft · 电子邮件：contact@planbsoft.com</p>
+</div>
+<div data-lang="es">
+<nav class="docs"><a href="odds?lang=es">Probabilidades</a><a href="privacy?lang=es">Política de privacidad</a></nav>
+<h1>Términos del servicio</h1>
+<div class="meta">Dungeon&amp;Puzzle · Fecha de entrada en vigor 2026-12-11</div>
+<p>Estos términos establecen las condiciones de uso de Dungeon&amp;Puzzle (el &quot;Juego&quot;) ofrecido por planbsoft (&quot;nosotros&quot;). Al usar el Juego, aceptas estos términos.</p>
+<h2>1. Cuentas</h2><ul><li>Al iniciar el Juego por primera vez se crea una cuenta de invitado. Una cuenta de invitado no se puede recuperar si cambias de dispositivo o eliminas la app, así que vincula el inicio de sesión con Google o Apple.</li><li>Tu cuenta es solo para tu uso personal y no se puede vender ni prestar.</li><li>Los menores de 14 años (o de la edad que exija tu país) necesitan el consentimiento de su madre, padre o tutor.</li></ul>
+<h2>2. Objetos virtuales</h2><ul><li>Las gemas, el oro, los objetos, los héroes y demás monedas y objetos del juego (&quot;objetos virtuales&quot;) son una licencia de uso solo dentro del Juego. No tienen valor en efectivo y no se pueden cambiar por dinero ni pasar a otra cuenta.</li><li>No se pueden comprar ni vender objetos virtuales fuera del Juego.</li></ul>
+<h2>3. Pagos y reembolsos</h2><p>Los pagos y reembolsos de los productos de pago siguen la política de la tienda donde descargaste la app (App Store o Google Play). Los objetos virtuales recibidos con un pago reembolsado pueden retirarse.</p>
+<h2>4. Conductas prohibidas</h2><ul><li>Aprovechar errores o usar programas no autorizados (bots, modificaciones, macros, etc.)</li><li>Interferir con el servidor o con otros jugadores</li><li>Usar la cuenta de otra persona o hacerse pasar por el operador</li><li>Apodos ofensivos, discriminatorios, obscenos o que vulneren los derechos de otros</li><li>Intercambiar objetos virtuales o cuentas por dinero u otro valor</li></ul>
+<h2>5. Restricciones</h2><p>Si detectamos conductas prohibidas, podemos advertirte, retirar objetos virtuales, suspender tu uso o cerrar tu cuenta. Si no estás de acuerdo, contáctanos abajo.</p>
+<h2>6. Eliminar tu cuenta</h2><p>Puedes eliminar tu cuenta en cualquier momento en Ajustes → Cuentas vinculadas → Eliminar cuenta. La eliminación es inmediata, y tu progreso y tus objetos virtuales (incluidos los comprados) no se pueden recuperar.</p>
+<h2>7. Cambios y fin del servicio</h2><p>Podemos cambiar el Juego o pausarlo por mantenimiento. Si finalizamos el servicio, lo anunciaremos en el Juego con 30 días de antelación.</p>
+<h2>8. Limitación de responsabilidad</h2><p>No somos responsables de pérdidas causadas por hechos fuera de nuestro control (como desastres naturales o fallos de red) ni por tu propia culpa, salvo las pérdidas causadas por dolo o negligencia grave de nuestra parte. Nada en estos términos limita los derechos que te otorgan las leyes de consumo de tu país.</p>
+<h2>9. Cambios en estos términos</h2><p>Si cambiamos estos términos, lo anunciaremos en el Juego o en esta página al menos 7 días antes (30 días para cambios desfavorables para ti). Si sigues usando el Juego después del cambio, aceptas los nuevos términos.</p>
+<h2>10. Ley aplicable y contacto</h2><p>Estos términos se rigen por las leyes de la República de Corea.</p><p>Operador: planbsoft · Correo: contact@planbsoft.com</p>
 </div>
   <footer>© 2026 PlanBsoft</footer>
 </div>

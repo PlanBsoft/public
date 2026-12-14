@@ -7,9 +7,10 @@
 <link rel="icon" href="../img/planbsoft_symbol.png">
 <script>
 (function () {
-  var T = {"ko":"확률 정보 · 던전앤퍼즐","en":"Odds · Dungeon&Puzzle","ja":"提供割合 · ダンジョン&パズル"};
+  var T = {"ko":"확률 정보 · 던전앤퍼즐","en":"Odds · Dungeon&Puzzle","ja":"提供割合 · ダンジョン&パズル","zh-TW":"機率資訊 · 地城&拼圖","zh-CN":"概率信息 · 地下城&拼图","es":"Probabilidades · Dungeon&Puzzle"};
   var q = new URLSearchParams(location.search).get("lang");
-  var n = (navigator.language || "en").slice(0, 2);
+  var nl = navigator.language || "en";
+  var n = /^zh-(TW|HK|MO|Hant)/i.test(nl) ? "zh-TW" : /^zh/i.test(nl) ? "zh-CN" : nl.slice(0, 2);
   var l = T[q] ? q : (T[n] ? n : "en");
   document.documentElement.lang = l;
   document.documentElement.dataset.l = l;
@@ -23,13 +24,13 @@
   <header>
     <a class="brand" href="../"><img src="../img/planbsoft_symbol.png" alt=""><img class="wm" src="../img/wordmark.png" alt="PlanBsoft"></a>
     <select class="lang" aria-label="Language">
-      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option>
+      <option value="ko">한국어</option><option value="en">English</option><option value="ja">日本語</option><option value="zh-TW">繁體中文</option><option value="zh-CN">简体中文</option><option value="es">Español</option>
     </select>
   </header>
 <div data-lang="ko">
 <nav class="docs"><a href="terms?lang=ko">이용약관</a><a href="privacy?lang=ko">개인정보 처리방침</a></nav>
 <h1>확률 정보</h1>
-<div class="meta">던전앤퍼즐 · 기준일 2026-12-12</div>
+<div class="meta">던전앤퍼즐 · 기준일 2026-12-14</div>
 <h2>소환 방법</h2>
 <ul><li><b>일반 소환</b>: 일일 무료 소환 · 일반 소환권 · 골드 소환 · 광고 무료 소환 <span class="nw">(7장 전)</span></li><li><b>고급 소환</b>: 보석 · 고급 소환권 · 광고 무료 소환 <span class="nw">(7장부터, 천장에 세지 않음)</span></li><li><b>속성 소환</b>: 보석 · 오늘의 속성 영웅만 나와요 <span class="nw">(하루에 한 속성, 5일마다 한 바퀴)</span></li></ul>
 <h2>등급별 확률</h2>
@@ -133,7 +134,7 @@
 <div data-lang="en">
 <nav class="docs"><a href="terms?lang=en">Terms of Service</a><a href="privacy?lang=en">Privacy Policy</a></nav>
 <h1>Odds</h1>
-<div class="meta">Dungeon&amp;Puzzle · As of 2026-12-12</div>
+<div class="meta">Dungeon&amp;Puzzle · As of 2026-12-14</div>
 <h2>How to summon</h2>
 <ul><li><b>Normal Summon</b>: Daily free summon · Normal Summon Ticket · Gold summon · Free summon by ad <span class="nw">(before Chapter 7)</span></li><li><b>Premium Summon</b>: Gems · Premium Summon Ticket · Free summon by ad <span class="nw">(from Chapter 7, doesn't count toward pity)</span></li><li><b>Element Summon</b>: Gems · only today's element heroes appear <span class="nw">(one element per day, cycling every 5 days)</span></li></ul>
 <h2>Rates by grade</h2>
@@ -237,7 +238,7 @@
 <div data-lang="ja">
 <nav class="docs"><a href="terms?lang=ja">利用規約</a><a href="privacy?lang=ja">プライバシーポリシー</a></nav>
 <h1>提供割合</h1>
-<div class="meta">ダンジョン&amp;パズル · 基準日 2026-12-12</div>
+<div class="meta">ダンジョン&amp;パズル · 基準日 2026-12-14</div>
 <h2>召喚方法</h2>
 <ul><li><b>通常召喚</b>: 毎日の無料召喚・通常召喚券・ゴールド召喚・広告の無料召喚<span class="nw">（7章より前）</span></li><li><b>上級召喚</b>: ジェム・上級召喚券・広告の無料召喚<span class="nw">（7章から、天井カウントなし）</span></li><li><b>属性召喚</b>: ジェム・今日の属性の英雄のみ排出<span class="nw">（1日1属性、5日で一巡）</span></li></ul>
 <h2>レア度別の確率</h2>
@@ -337,6 +338,318 @@
 <tr><td class="l">流浪の剣客<small>1★ · 光</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
 <tr><td class="l">スリ<small>1★ · 闇</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
 <tr><td class="l">影の弓兵<small>1★ · 闇</small></td><td>6.500%</td><td>-</td><td>-</td></tr></table></div>
+</div>
+<div data-lang="zh-TW">
+<nav class="docs"><a href="terms?lang=zh-TW">服務條款</a><a href="privacy?lang=zh-TW">隱私權政策</a></nav>
+<h1>機率資訊</h1>
+<div class="meta">地城&amp;拼圖 · 基準日 2026-12-14</div>
+<h2>召喚方式</h2>
+<ul><li><b>普通召喚</b>: 每日免費召喚・普通召喚券・金幣召喚・看廣告免費召喚<span class="nw">（第7章之前）</span></li><li><b>高級召喚</b>: 寶石・高級召喚券・看廣告免費召喚<span class="nw">（第7章起，不計入保底）</span></li><li><b>屬性召喚</b>: 寶石・只出現今日屬性的英雄<span class="nw">（每天一種屬性，每5天輪替一次）</span></li></ul>
+<h2>各等級機率</h2>
+<div class="tbl"><table><tr><th>等級</th><th>普通召喚</th><th>高級召喚</th><th>屬性召喚</th></tr><tr><th>5★</th><td>-</td><td>1.5%</td><td>1.5%</td></tr><tr><th>4★</th><td>-</td><td>13.5%</td><td>13.5%</td></tr><tr><th>3★</th><td>5%</td><td>85%</td><td>85%</td></tr><tr><th>2★</th><td>30%</td><td>-</td><td>-</td></tr><tr><th>1★</th><td>65%</td><td>-</td><td>-</td></tr></table></div>
+<h2>保底（確定獲得）</h2>
+<ul><li>高級召喚與屬性召喚分開計算。</li><li>若到第100次召喚都沒有出現5★，第100次召喚必定為5★。出現5★後重新計算。</li><li>若連續10次召喚都沒有出現4★以上，第10次召喚必定為4★以上。此時3★會變為4★，5★機率不變。</li><li>普通召喚與看廣告免費召喚不計入保底。</li></ul>
+<h2>各英雄機率</h2>
+<ul><li>同等級的英雄出現機率皆相同。以下數值為不含保底的基本機率。</li><li>屬性召喚的數值為該英雄屬性是今日屬性時的機率。</li><li>地城獎勵專屬英雄不會在召喚中出現。</li><li>機率已四捨五入至小數點後第三位。</li></ul>
+<div class="tbl"><table class="heroes"><tr><th class="l">英雄</th><th>普通召喚</th><th>高級召喚</th><th>屬性召喚</th></tr>
+<tr><td class="l">火焰大法師<small>5★ · 火</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">火焰劍聖<small>5★ · 火</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">熔岩魔女<small>5★ · 火</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">冰霜巨龍<small>5★ · 冰</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">矮人王<small>5★ · 冰</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">冰霜重錘騎士<small>5★ · 冰</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">精靈槍騎士<small>5★ · 自然</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">遠古樹人<small>5★ · 自然</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">精靈女王<small>5★ · 自然</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">森林毒術師<small>5★ · 自然</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">精靈神射手<small>5★ · 自然</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">太陽武士<small>5★ · 光</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">審判聖騎士<small>5★ · 光</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">鬥士之王<small>5★ · 光</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">大祭司<small>5★ · 光</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">雷電黑魔法師<small>5★ · 暗</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">死亡刺客<small>5★ · 暗</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">亡靈船長<small>5★ · 暗</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">火焰法師<small>4★ · 火</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">火焰巨魔<small>4★ · 火</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">火焰舞姬<small>4★ · 火</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">深紅劍士<small>4★ · 火</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">火焰巨人<small>4★ · 火</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">矮人盾兵<small>4★ · 冰</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">冰霜野蠻人<small>4★ · 冰</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">北方祭司<small>4★ · 冰</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">冰霜槍兵<small>4★ · 冰</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">森林部族族長<small>4★ · 自然</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">森林騎士<small>4★ · 自然</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">蜥蜴人族長<small>4★ · 自然</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">德魯伊<small>4★ · 自然</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">哥布林巫師<small>4★ · 自然</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">光之劍客<small>4★ · 光</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">音波武僧<small>4★ · 光</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">光輝女劍士<small>4★ · 光</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">猴王<small>4★ · 光</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">黑騎士<small>4★ · 暗</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">暗影祭司<small>4★ · 暗</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">魔女<small>4★ · 暗</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">暗黑鬥士<small>4★ · 暗</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">沙漠盜賊<small>3★ · 火</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">火焰術士<small>3★ · 火</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">獸人戰士<small>3★ · 火</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">火焰劍士<small>3★ · 火</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">狼人<small>3★ · 冰</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">冰壁守護者<small>3★ · 冰</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">維京戰士<small>3★ · 冰</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">冰霜法師<small>3★ · 冰</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">寒冰劍士<small>3★ · 冰</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">森林巫師<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">森林祭司<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">獵人<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">女戰士<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">森林修士<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">蜥蜴人戰士<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">武僧<small>3★ · 光</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">槍術士<small>3★ · 光</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">氣功師<small>3★ · 光</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">光之守護者<small>3★ · 光</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">黑魔法師<small>3★ · 暗</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">陷阱獵人<small>3★ · 暗</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">吸血鬼<small>3★ · 暗</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">暗影飛鏢手<small>3★ · 暗</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">骷髏槍兵<small>3★ · 暗</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">沙漠劍士<small>2★ · 火</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">火焰騎手<small>2★ · 火</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">獸人鼓手<small>2★ · 火</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">獸人突擊兵<small>2★ · 火</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">維京盾兵<small>2★ · 冰</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">維京女戰士<small>2★ · 冰</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">北方號手<small>2★ · 冰</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">山賊頭目<small>2★ · 自然</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">森林精靈<small>2★ · 自然</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">哥布林弓手<small>2★ · 自然</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">見習聖騎士<small>2★ · 光</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">見習武僧<small>2★ · 光</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">見習祭司<small>2★ · 光</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">暗影弩手<small>2★ · 暗</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">毒刃盜賊<small>2★ · 暗</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">不死傳令<small>2★ · 暗</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">火焰盜賊<small>1★ · 火</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">火焰伐木工<small>1★ · 火</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">北方戰士<small>1★ · 冰</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">冰霜傭兵<small>1★ · 冰</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">見習治療師<small>1★ · 自然</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">森林斥候<small>1★ · 自然</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">光之斥候<small>1★ · 光</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">流浪劍客<small>1★ · 光</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">扒手<small>1★ · 暗</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">暗影弓手<small>1★ · 暗</small></td><td>6.500%</td><td>-</td><td>-</td></tr></table></div>
+</div>
+<div data-lang="zh-CN">
+<nav class="docs"><a href="terms?lang=zh-CN">服务条款</a><a href="privacy?lang=zh-CN">隐私政策</a></nav>
+<h1>概率信息</h1>
+<div class="meta">地下城&amp;拼图 · 基准日 2026-12-14</div>
+<h2>召唤方式</h2>
+<ul><li><b>普通召唤</b>: 每日免费召唤・普通召唤券・金币召唤・看广告免费召唤<span class="nw">（第7章之前）</span></li><li><b>高级召唤</b>: 宝石・高级召唤券・看广告免费召唤<span class="nw">（第7章起，不计入保底）</span></li><li><b>属性召唤</b>: 宝石・只出现今日属性的英雄<span class="nw">（每天一种属性，每5天轮换一次）</span></li></ul>
+<h2>各等级概率</h2>
+<div class="tbl"><table><tr><th>等级</th><th>普通召唤</th><th>高级召唤</th><th>属性召唤</th></tr><tr><th>5★</th><td>-</td><td>1.5%</td><td>1.5%</td></tr><tr><th>4★</th><td>-</td><td>13.5%</td><td>13.5%</td></tr><tr><th>3★</th><td>5%</td><td>85%</td><td>85%</td></tr><tr><th>2★</th><td>30%</td><td>-</td><td>-</td></tr><tr><th>1★</th><td>65%</td><td>-</td><td>-</td></tr></table></div>
+<h2>保底（确定获得）</h2>
+<ul><li>高级召唤与属性召唤分开计算。</li><li>若到第100次召唤都没有出现5★，第100次召唤必定为5★。出现5★后重新计算。</li><li>若连续10次召唤都没有出现4★以上，第10次召唤必定为4★以上。此时3★会变为4★，5★概率不变。</li><li>普通召唤与看广告免费召唤不计入保底。</li></ul>
+<h2>各英雄概率</h2>
+<ul><li>同等级的英雄出现概率皆相同。以下数值为不含保底的基本概率。</li><li>属性召唤的数值为该英雄属性是今日属性时的概率。</li><li>地下城奖励专属英雄不会在召唤中出现。</li><li>概率已四舍五入至小数点后第三位。</li></ul>
+<div class="tbl"><table class="heroes"><tr><th class="l">英雄</th><th>普通召唤</th><th>高级召唤</th><th>属性召唤</th></tr>
+<tr><td class="l">火焰大法师<small>5★ · 火</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">火焰剑圣<small>5★ · 火</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">熔岩魔女<small>5★ · 火</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">冰霜巨龙<small>5★ · 冰</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">矮人王<small>5★ · 冰</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">冰霜重锤骑士<small>5★ · 冰</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">精灵枪骑士<small>5★ · 自然</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">远古树人<small>5★ · 自然</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">精灵女王<small>5★ · 自然</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">森林毒术师<small>5★ · 自然</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">精灵神射手<small>5★ · 自然</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">太阳武士<small>5★ · 光</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">审判圣骑士<small>5★ · 光</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">斗士之王<small>5★ · 光</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">大祭司<small>5★ · 光</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">雷电黑魔法师<small>5★ · 暗</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">死亡刺客<small>5★ · 暗</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">亡灵船长<small>5★ · 暗</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">火焰法师<small>4★ · 火</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">火焰巨魔<small>4★ · 火</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">火焰舞姬<small>4★ · 火</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">深红剑士<small>4★ · 火</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">火焰巨人<small>4★ · 火</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">矮人盾兵<small>4★ · 冰</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">冰霜野蛮人<small>4★ · 冰</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">北方祭司<small>4★ · 冰</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">冰霜枪兵<small>4★ · 冰</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">森林部族族长<small>4★ · 自然</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">森林骑士<small>4★ · 自然</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">蜥蜴人族长<small>4★ · 自然</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">德鲁伊<small>4★ · 自然</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">哥布林巫师<small>4★ · 自然</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">光之剑客<small>4★ · 光</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">音波武僧<small>4★ · 光</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">光辉女剑士<small>4★ · 光</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">猴王<small>4★ · 光</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">黑骑士<small>4★ · 暗</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">暗影祭司<small>4★ · 暗</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">魔女<small>4★ · 暗</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">暗黑斗士<small>4★ · 暗</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">沙漠盗贼<small>3★ · 火</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">火焰术士<small>3★ · 火</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">兽人战士<small>3★ · 火</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">火焰剑士<small>3★ · 火</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">狼人<small>3★ · 冰</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">冰壁守护者<small>3★ · 冰</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">维京战士<small>3★ · 冰</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">冰霜法师<small>3★ · 冰</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">寒冰剑士<small>3★ · 冰</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">森林巫师<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">森林祭司<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">猎人<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">女战士<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">森林修士<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">蜥蜴人战士<small>3★ · 自然</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">武僧<small>3★ · 光</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">枪术士<small>3★ · 光</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">气功师<small>3★ · 光</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">光之守护者<small>3★ · 光</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">黑魔法师<small>3★ · 暗</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">陷阱猎人<small>3★ · 暗</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">吸血鬼<small>3★ · 暗</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">暗影飞镖手<small>3★ · 暗</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">骷髅枪兵<small>3★ · 暗</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">沙漠剑士<small>2★ · 火</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">火焰骑手<small>2★ · 火</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">兽人鼓手<small>2★ · 火</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">兽人突击兵<small>2★ · 火</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">维京盾兵<small>2★ · 冰</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">维京女战士<small>2★ · 冰</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">北方号手<small>2★ · 冰</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">山贼头目<small>2★ · 自然</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">森林精灵<small>2★ · 自然</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">哥布林弓手<small>2★ · 自然</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">见习圣骑士<small>2★ · 光</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">见习武僧<small>2★ · 光</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">见习祭司<small>2★ · 光</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">暗影弩手<small>2★ · 暗</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">毒刃盗贼<small>2★ · 暗</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">不死传令<small>2★ · 暗</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">火焰盗贼<small>1★ · 火</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">火焰伐木工<small>1★ · 火</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">北方战士<small>1★ · 冰</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">冰霜佣兵<small>1★ · 冰</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">见习治疗师<small>1★ · 自然</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">森林斥候<small>1★ · 自然</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">光之斥候<small>1★ · 光</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">流浪剑客<small>1★ · 光</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">扒手<small>1★ · 暗</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">暗影弓手<small>1★ · 暗</small></td><td>6.500%</td><td>-</td><td>-</td></tr></table></div>
+</div>
+<div data-lang="es">
+<nav class="docs"><a href="terms?lang=es">Términos del servicio</a><a href="privacy?lang=es">Política de privacidad</a></nav>
+<h1>Probabilidades</h1>
+<div class="meta">Dungeon&amp;Puzzle · Fecha de referencia 2026-12-14</div>
+<h2>Cómo invocar</h2>
+<ul><li><b>Invocación normal</b>: Invocación gratis diaria · Boleto de invocación · Invocación con oro · Invocación gratis con anuncio <span class="nw">(antes del capítulo 7)</span></li><li><b>Invocación premium</b>: Gemas · Boleto premium · Invocación gratis con anuncio <span class="nw">(desde el capítulo 7, no cuenta para la garantía)</span></li><li><b>Invocación elemental</b>: Gemas · solo aparecen héroes del elemento de hoy <span class="nw">(un elemento por día, rota cada 5 días)</span></li></ul>
+<h2>Probabilidades por rango</h2>
+<div class="tbl"><table><tr><th>Rango</th><th>Invocación normal</th><th>Invocación premium</th><th>Invocación elemental</th></tr><tr><th>5★</th><td>-</td><td>1.5%</td><td>1.5%</td></tr><tr><th>4★</th><td>-</td><td>13.5%</td><td>13.5%</td></tr><tr><th>3★</th><td>5%</td><td>85%</td><td>85%</td></tr><tr><th>2★</th><td>30%</td><td>-</td><td>-</td></tr><tr><th>1★</th><td>65%</td><td>-</td><td>-</td></tr></table></div>
+<h2>Garantía</h2>
+<ul><li>La invocación premium y la elemental se cuentan por separado.</li><li>Si no aparece un 5★ en 100 invocaciones, la invocación n.º 100 es un 5★ garantizado. El contador se reinicia cada vez que aparece un 5★.</li><li>Si no aparece un 4★ o superior en 10 invocaciones, la invocación n.º 10 es un 4★ o superior garantizado. Un resultado 3★ pasa a 4★; la probabilidad de 5★ no cambia.</li><li>La invocación normal y las invocaciones gratis con anuncio no cuentan para la garantía.</li></ul>
+<h2>Probabilidades por héroe</h2>
+<ul><li>Todos los héroes del mismo rango tienen la misma probabilidad. Los valores de abajo son probabilidades base sin garantía.</li><li>Los valores de la invocación elemental se aplican cuando el elemento del héroe es el de hoy.</li><li>Los héroes exclusivos de recompensas de mazmorra no aparecen en las invocaciones.</li><li>Las probabilidades se redondean a tres decimales.</li></ul>
+<div class="tbl"><table class="heroes"><tr><th class="l">Héroe</th><th>Invocación normal</th><th>Invocación premium</th><th>Invocación elemental</th></tr>
+<tr><td class="l">Archimago<small>5★ · Fuego</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">Santo ígneo<small>5★ · Fuego</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">Bruja de lava<small>5★ · Fuego</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">Dragón gélido<small>5★ · Hielo</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">Rey enano<small>5★ · Hielo</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">Mazo gélido<small>5★ · Hielo</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">Lancero elfo<small>5★ · Naturaleza</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">Ent anciano<small>5★ · Naturaleza</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">Reina elfa<small>5★ · Naturaleza</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">Envenenador<small>5★ · Naturaleza</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">Tirador elfo<small>5★ · Naturaleza</small></td><td>-</td><td>0.083%</td><td>0.300%</td></tr>
+<tr><td class="l">Soldado solar<small>5★ · Luz</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">Justiciero<small>5★ · Luz</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">Campeón<small>5★ · Luz</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">Hierofante<small>5★ · Luz</small></td><td>-</td><td>0.083%</td><td>0.375%</td></tr>
+<tr><td class="l">Tempestario<small>5★ · Oscuridad</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">Asesino<small>5★ · Oscuridad</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">Pirata muerto<small>5★ · Oscuridad</small></td><td>-</td><td>0.083%</td><td>0.500%</td></tr>
+<tr><td class="l">Mago ígneo<small>4★ · Fuego</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">Trol de fuego<small>4★ · Fuego</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">Bailarina<small>4★ · Fuego</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">Hoja roja<small>4★ · Fuego</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">Titán ígneo<small>4★ · Fuego</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">Vigía enano<small>4★ · Hielo</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Bruto gélido<small>4★ · Hielo</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Cura nórdico<small>4★ · Hielo</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Lanza gélida<small>4★ · Hielo</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Jefe tribal<small>4★ · Naturaleza</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">Paladín verde<small>4★ · Naturaleza</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">Jefe lagarto<small>4★ · Naturaleza</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">Druida<small>4★ · Naturaleza</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">Augur goblin<small>4★ · Naturaleza</small></td><td>-</td><td>0.614%</td><td>2.700%</td></tr>
+<tr><td class="l">Hoja de luz<small>4★ · Luz</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Monje sónico<small>4★ · Luz</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Hoja radiante<small>4★ · Luz</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Rey Mono<small>4★ · Luz</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Paladín negro<small>4★ · Oscuridad</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Cura sombrío<small>4★ · Oscuridad</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Bruja<small>4★ · Oscuridad</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Púgil oscuro<small>4★ · Oscuridad</small></td><td>-</td><td>0.614%</td><td>3.375%</td></tr>
+<tr><td class="l">Pícaro dunar<small>3★ · Fuego</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">Lanzallamas<small>3★ · Fuego</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">Guerrero orco<small>3★ · Fuego</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">Hoja ígnea<small>3★ · Fuego</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">Hombre lobo<small>3★ · Hielo</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">Muro de hielo<small>3★ · Hielo</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">Vikingo<small>3★ · Hielo</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">Mago gélido<small>3★ · Hielo</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">Hoja de hielo<small>3★ · Hielo</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">Chamán<small>3★ · Naturaleza</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">Cura silvano<small>3★ · Naturaleza</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">Cazador<small>3★ · Naturaleza</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">Amazona<small>3★ · Naturaleza</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">Monje silvano<small>3★ · Naturaleza</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">Saurio<small>3★ · Naturaleza</small></td><td>0.208%</td><td>3.542%</td><td>14.167%</td></tr>
+<tr><td class="l">Monje<small>3★ · Luz</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">Lancero<small>3★ · Luz</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">Maestro qi<small>3★ · Luz</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">Guardaluz<small>3★ · Luz</small></td><td>0.208%</td><td>3.542%</td><td>21.250%</td></tr>
+<tr><td class="l">Brujo<small>3★ · Oscuridad</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">Trampero<small>3★ · Oscuridad</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">Vampiro<small>3★ · Oscuridad</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">Ninja estelar<small>3★ · Oscuridad</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">Lancero óseo<small>3★ · Oscuridad</small></td><td>0.208%</td><td>3.542%</td><td>17.000%</td></tr>
+<tr><td class="l">Sable dunar<small>2★ · Fuego</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Jinete ígneo<small>2★ · Fuego</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Tambor orco<small>2★ · Fuego</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Ariete orco<small>2★ · Fuego</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Huscarle<small>2★ · Hielo</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Escudera<small>2★ · Hielo</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Corneta<small>2★ · Hielo</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Jefe bandido<small>2★ · Naturaleza</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Dríade<small>2★ · Naturaleza</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Goblin tirador<small>2★ · Naturaleza</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Escudero<small>2★ · Luz</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Monje novato<small>2★ · Luz</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Acólito<small>2★ · Luz</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Ballestero<small>2★ · Oscuridad</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Pícaro tóxico<small>2★ · Oscuridad</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Heraldo letal<small>2★ · Oscuridad</small></td><td>1.875%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Pícaro ígneo<small>1★ · Fuego</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Leñador rojo<small>1★ · Fuego</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Nórdico<small>1★ · Hielo</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Mercenario<small>1★ · Hielo</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Sanador<small>1★ · Naturaleza</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Vigía silvano<small>1★ · Naturaleza</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Vigía de luz<small>1★ · Luz</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Errante<small>1★ · Luz</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Carterista<small>1★ · Oscuridad</small></td><td>6.500%</td><td>-</td><td>-</td></tr>
+<tr><td class="l">Arco sombrío<small>1★ · Oscuridad</small></td><td>6.500%</td><td>-</td><td>-</td></tr></table></div>
 </div>
   <footer>© 2026 PlanBsoft</footer>
 </div>
