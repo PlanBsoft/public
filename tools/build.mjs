@@ -1,4 +1,4 @@
-// 게임별 정책 페이지 만들기: dungeonandpuzzle/terms.html · privacy.html · odds.html
+// 게임별 정책 페이지 만들기: dungeonandpuzzle/terms.html · privacy.html · delete.html · odds.html
 //   node tools/build.mjs [게임 저장소 경로 = ../DungeonAndPuzzle]
 // 약관 · 개인정보 처리방침 글 = src/dungeonandpuzzle/legal.json (내용을 바꾸면 EFFECTIVE 시행일도 바꿀 것).
 // 확률 = 게임 저장소의 economy.json (summon) · server/src/gen/tables.json (영웅 별 · 속성) · 영웅 이름 (admin_names · Loc data_{언어}).
@@ -323,5 +323,6 @@ ${heroRows}</table></div>`;
 fs.mkdirSync(OUT, { recursive: true });
 legal("terms", L.TERMS);
 legal("privacy", L.PRIVACY);
+legal("delete", L.DELETE);     // 2026-12-15: 계정 삭제 요청 안내 (Play 데이터 보안 "삭제 요청 웹 URL")
 const n = odds();
-console.log(`dungeonandpuzzle/terms.html · privacy.html · odds.html (영웅 ${n}명)`);
+console.log(`dungeonandpuzzle/terms.html · privacy.html · delete.html · odds.html (영웅 ${n}명)`);

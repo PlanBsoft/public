@@ -858,5 +858,277 @@
   }
  },
  "CONTACT": "contact@planbsoft.com",
- "OPERATOR": "planbsoft"
+ "OPERATOR": "planbsoft",
+ "DELETE": {
+  "ko": {
+   "title": "계정 삭제 요청",
+   "intro": "던전앤퍼즐 계정과 게임 데이터를 지우는 방법을 안내합니다.",
+   "sections": [
+    [
+     "1. 앱에서 바로 삭제",
+     [
+      "설정 → 로그인 연동 → 계정 삭제를 누르고, 확인을 두 번 하면 바로 삭제됩니다.",
+      "삭제가 끝나면 게임이 새 계정으로 처음부터 시작됩니다."
+     ]
+    ],
+    [
+     "2. 앱을 쓸 수 없을 때 (메일로 요청)",
+     [
+      "contact@planbsoft.com 으로 제목 \"계정 삭제 요청\"을 붙여 메일을 보내 주세요.",
+      "계정 ID(6자리, 설정에서 확인) 또는 연동한 구글 · 애플 계정의 이메일 주소를 함께 적어 주세요.",
+      "본인 계정인지 확인한 뒤 7일 안에 삭제하고 결과를 회신합니다."
+     ]
+    ],
+    [
+     "3. 지워지는 정보",
+     [
+      "게임 기록: 진행 상황, 영웅, 아이템, 재화(구매한 보석 포함)",
+      "닉네임, 습격 팀과 전투 기록, 우편",
+      "구글 · 애플 로그인 연동 정보와 애플 갱신 토큰(애플에 연결 끊기를 요청한 뒤 삭제)",
+      "부정 이용 방지 기록"
+     ]
+    ],
+    [
+     "4. 남는 정보",
+     [
+      "계정 ID와 만든 시각: 같은 ID가 다시 쓰이지 않도록 남기며, 다른 정보와 연결되지 않습니다.",
+      "서버 보안 로그(IP 주소 등): 서비스 제공자의 보관 기간(최대 수 주)이 지나면 자동으로 지워집니다.",
+      "법령이 보관을 요구하는 정보는 그 기간 동안 따로 보관합니다."
+     ]
+    ],
+    [
+     "5. 알아 두세요",
+     [
+      "삭제한 계정과 구매한 아이템은 되돌릴 수 없습니다.",
+      "결제 환불은 App Store · Google Play의 환불 정책을 따릅니다."
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "title": "Account Deletion",
+   "intro": "How to delete your Dungeon&Puzzle account and game data.",
+   "sections": [
+    [
+     "1. Delete in the app",
+     [
+      "Go to Settings → Linked Accounts → Delete Account and confirm twice. Your account is deleted right away.",
+      "The game then starts over with a new account."
+     ]
+    ],
+    [
+     "2. If you can't use the app (request by email)",
+     [
+      "Email contact@planbsoft.com with the subject \"Account deletion request\".",
+      "Include your Account ID (6 characters, shown in Settings) or the email address of your linked Google or Apple account.",
+      "We verify the account and delete it within 7 days, then reply to confirm."
+     ]
+    ],
+    [
+     "3. What is deleted",
+     [
+      "Game data: progress, heroes, items and currencies (including purchased gems)",
+      "Nickname, Raid teams and battle records, mail",
+      "Linked Google and Apple sign-ins, and the Apple refresh token (deleted after asking Apple to revoke it)",
+      "Anti-cheat records"
+     ]
+    ],
+    [
+     "4. What is kept",
+     [
+      "Account ID and creation time, so the same ID is never reused. They are not linked to any other data.",
+      "Server security logs (such as IP addresses) are deleted automatically after the provider's retention period (up to a few weeks).",
+      "Information that the law requires us to keep is stored separately for the required period."
+     ]
+    ],
+    [
+     "5. Please note",
+     [
+      "A deleted account and purchased items cannot be restored.",
+      "Refunds follow the refund policies of the App Store and Google Play."
+     ]
+    ]
+   ]
+  },
+  "ja": {
+   "title": "アカウント削除のご案内",
+   "intro": "ダンジョン&パズルのアカウントとゲームデータを削除する方法をご案内します。",
+   "sections": [
+    [
+     "1. アプリで削除する",
+     [
+      "設定 → アカウント連携 → アカウント削除 を押し、2回確認するとすぐに削除されます。",
+      "削除後は新しいアカウントで最初から始まります。"
+     ]
+    ],
+    [
+     "2. アプリを使えない場合（メールで依頼）",
+     [
+      "件名「アカウント削除依頼」で contact@planbsoft.com までメールをお送りください。",
+      "アカウントID（6文字、設定で確認できます）または連携したGoogle・Appleアカウントのメールアドレスを記載してください。",
+      "ご本人のアカウントであることを確認した後、7日以内に削除し、結果をご返信します。"
+     ]
+    ],
+    [
+     "3. 削除される情報",
+     [
+      "ゲームデータ：進行状況、英雄、アイテム、通貨（購入したジェムを含む）",
+      "ニックネーム、襲撃チームと戦闘記録、メール",
+      "Google・Appleのログイン連携情報とAppleのリフレッシュトークン（Appleに連携解除を依頼した後に削除）",
+      "不正利用防止の記録"
+     ]
+    ],
+    [
+     "4. 残る情報",
+     [
+      "アカウントIDと作成日時：同じIDが再び使われないよう残します。他の情報とは結び付きません。",
+      "サーバーのセキュリティログ（IPアドレスなど）：サービス提供者の保存期間（最大数週間）が過ぎると自動的に削除されます。",
+      "法令で保存が求められる情報は、その期間別に保管します。"
+     ]
+    ],
+    [
+     "5. ご注意",
+     [
+      "削除したアカウントと購入したアイテムは元に戻せません。",
+      "返金はApp Store・Google Playの返金ポリシーに従います。"
+     ]
+    ]
+   ]
+  },
+  "zh-TW": {
+   "title": "刪除帳號",
+   "intro": "說明如何刪除地城&拼圖的帳號與遊戲資料。",
+   "sections": [
+    [
+     "1. 在遊戲內刪除",
+     [
+      "前往 設定 → 登入綁定 → 刪除帳號，確認兩次後立即刪除。",
+      "刪除後遊戲將以新帳號從頭開始。"
+     ]
+    ],
+    [
+     "2. 無法使用遊戲時（以電子郵件申請）",
+     [
+      "請寄信至 contact@planbsoft.com，主旨填寫「刪除帳號申請」。",
+      "請附上帳號ID（6碼，可在設定中查看）或綁定的Google・Apple帳號電子郵件地址。",
+      "確認為本人帳號後，我們會在7天內刪除並回信通知。"
+     ]
+    ],
+    [
+     "3. 會刪除的資訊",
+     [
+      "遊戲資料：進度、英雄、道具、貨幣（含購買的寶石）",
+      "暱稱、襲擊隊伍與戰鬥紀錄、信件",
+      "Google・Apple登入綁定資訊與Apple更新權杖（向Apple申請解除連結後刪除）",
+      "防止不當使用的紀錄"
+     ]
+    ],
+    [
+     "4. 會保留的資訊",
+     [
+      "帳號ID與建立時間：為避免相同ID被重複使用而保留，不會與其他資訊連結。",
+      "伺服器安全紀錄（IP位址等）：超過服務提供者的保存期間（最多數週）後自動刪除。",
+      "法令要求保存的資訊，會在該期間內另行保管。"
+     ]
+    ],
+    [
+     "5. 注意事項",
+     [
+      "已刪除的帳號與購買的道具無法復原。",
+      "退款依App Store・Google Play的退款政策辦理。"
+     ]
+    ]
+   ]
+  },
+  "zh-CN": {
+   "title": "删除账号",
+   "intro": "说明如何删除地下城&拼图的账号与游戏数据。",
+   "sections": [
+    [
+     "1. 在游戏内删除",
+     [
+      "前往 设置 → 登录绑定 → 删除账号，确认两次后立即删除。",
+      "删除后游戏将以新账号从头开始。"
+     ]
+    ],
+    [
+     "2. 无法使用游戏时（通过邮件申请）",
+     [
+      "请发送邮件至 contact@planbsoft.com，主题填写“删除账号申请”。",
+      "请附上账号ID（6位，可在设置中查看）或绑定的Google・Apple账号邮箱地址。",
+      "确认为本人账号后，我们会在7天内删除并回复通知。"
+     ]
+    ],
+    [
+     "3. 会删除的信息",
+     [
+      "游戏数据：进度、英雄、道具、货币（含购买的宝石）",
+      "昵称、袭击队伍与战斗记录、邮件",
+      "Google・Apple登录绑定信息与Apple刷新令牌（向Apple申请解除关联后删除）",
+      "防止不当使用的记录"
+     ]
+    ],
+    [
+     "4. 会保留的信息",
+     [
+      "账号ID与创建时间：为避免相同ID被重复使用而保留，不会与其他信息关联。",
+      "服务器安全日志（IP地址等）：超过服务提供方的保存期限（最多数周）后自动删除。",
+      "法律要求保存的信息，会在该期限内另行保管。"
+     ]
+    ],
+    [
+     "5. 注意事项",
+     [
+      "已删除的账号与购买的道具无法恢复。",
+      "退款按App Store・Google Play的退款政策办理。"
+     ]
+    ]
+   ]
+  },
+  "es": {
+   "title": "Eliminación de cuenta",
+   "intro": "Cómo eliminar tu cuenta de Dungeon&Puzzle y tus datos de juego.",
+   "sections": [
+    [
+     "1. Eliminar desde la app",
+     [
+      "Ve a Ajustes → Cuentas vinculadas → Eliminar cuenta y confirma dos veces. La cuenta se elimina al instante.",
+      "Después, el juego empieza de nuevo con una cuenta nueva."
+     ]
+    ],
+    [
+     "2. Si no puedes usar la app (solicitud por correo)",
+     [
+      "Escribe a contact@planbsoft.com con el asunto «Solicitud de eliminación de cuenta».",
+      "Incluye tu ID de cuenta (6 caracteres, visible en Ajustes) o el correo de tu cuenta de Google o Apple vinculada.",
+      "Verificamos la cuenta, la eliminamos en un plazo de 7 días y te respondemos para confirmarlo."
+     ]
+    ],
+    [
+     "3. Qué se elimina",
+     [
+      "Datos de juego: progreso, héroes, objetos y monedas (incluidas las gemas compradas)",
+      "Apodo, equipos y registros de Asalto, correo del juego",
+      "Inicios de sesión vinculados de Google y Apple, y el token de actualización de Apple (se elimina tras pedir a Apple que lo revoque)",
+      "Registros de prevención de trampas"
+     ]
+    ],
+    [
+     "4. Qué se conserva",
+     [
+      "El ID de cuenta y la fecha de creación, para que el mismo ID no se reutilice. No se vinculan con ningún otro dato.",
+      "Los registros de seguridad del servidor (como direcciones IP) se borran automáticamente tras el plazo de conservación del proveedor (unas semanas como máximo).",
+      "La información que la ley obliga a conservar se guarda aparte durante el plazo exigido."
+     ]
+    ],
+    [
+     "5. Ten en cuenta",
+     [
+      "Una cuenta eliminada y los objetos comprados no se pueden recuperar.",
+      "Los reembolsos siguen las políticas de reembolso de App Store y Google Play."
+     ]
+    ]
+   ]
+  }
+ }
 }
