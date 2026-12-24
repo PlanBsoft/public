@@ -31,7 +31,7 @@
     ],
     [
      "3. 보유 기간과 파기",
-     "개인정보는 계정을 삭제할 때까지 보유합니다. 계정을 삭제하면 게임 기록, 닉네임, 연동 정보를 바로 지우며 되돌릴 수 없습니다. 애플 토큰은 애플에 연결 끊기를 요청한 뒤 지웁니다. 다른 사람이 같은 ID를 쓰지 않도록 계정 ID와 만든 시각만 남기며, 다른 정보와 연결되지 않습니다.",
+     "개인정보는 계정을 삭제할 때까지 보유합니다. 계정을 삭제하면 게임 기록, 닉네임, 연동 정보를 바로 지우며 되돌릴 수 없습니다. 애플 토큰은 애플에 연결 끊기를 요청한 뒤 지웁니다. 다른 사람이 같은 ID를 쓰지 않도록 계정 ID와 만든 시각은 남기며, 다른 정보와 연결되지 않습니다. 결제 기록은 아래와 같이 법령에 따라 따로 보관합니다.",
      "서버 보안 로그는 서비스 제공자의 보관 기간(최대 수 주)이 지나면 자동으로 지워집니다. 문의 메일은 답변 후 1년이 지나면 지웁니다.",
      "결제 기록(상품, 시각, 거래 번호)은 전자상거래 등에서의 소비자보호에 관한 법률에 따라 5년간 보관한 뒤 지웁니다. 광고 보상 확인 기록은 계정을 삭제할 때 함께 지웁니다.",
      "법령이 보관을 요구하는 정보는 그 기간 동안 따로 보관합니다."
@@ -53,7 +53,8 @@
     [
      "6. 광고",
      "보상형 광고는 Google AdMob이 제공합니다. AdMob은 광고 식별자를 이용해 광고를 보여 줄 수 있습니다. 기기 설정에서 광고 식별자를 재설정하거나 맞춤 광고를 끌 수 있습니다.",
-     "보상형 광고를 끝까지 보면 Google이 계정 ID와 1회용 번호를 서버로 보내 보상이 정상인지 확인합니다. iOS에서는 앱 추적 허용 여부를 묻습니다. 허용하지 않아도 광고는 나오지만 맞춤 광고가 아닙니다."
+     "보상형 광고를 끝까지 보면 Google이 계정 ID와 1회용 번호를 서버로 보내 보상이 정상인지 확인합니다. iOS에서는 앱 추적 허용 여부를 묻습니다. 허용하지 않아도 광고는 나오지만 맞춤 광고가 아닙니다.",
+     "유럽경제지역(EEA), 영국, 스위스의 이용자에게는 광고를 보여 주기 전에 Google의 동의 창으로 개인정보 사용 동의를 받습니다. 동의하지 않아도 게임을 이용할 수 있으며, 설정 → 약관 및 정책 → 개인정보 옵션에서 언제든 바꿀 수 있습니다."
     ],
     [
      "7. 이용자의 권리",
@@ -113,7 +114,7 @@
     ],
     [
      "3. Retention and deletion",
-     "We keep your information until you delete your account. When you delete it, we immediately erase your game records, nickname and linked sign-ins, and this cannot be undone. The Apple token is erased after we ask Apple to revoke it. Only the account ID and its creation time are kept, so that the ID is never reused; they are not linked to any other information.",
+     "We keep your information until you delete your account. When you delete it, we immediately erase your game records, nickname and linked sign-ins, and this cannot be undone. The Apple token is erased after we ask Apple to revoke it. The account ID and its creation time are kept so that the ID is never reused; they are not linked to any other information. Purchase records are kept separately as required by law, as described below.",
      "Server security logs are deleted automatically after the provider's retention period (a few weeks at most). Inquiry emails are deleted one year after we answer.",
      "Purchase records (product, time, transaction ID) are kept for 5 years as required by the Korean Act on Consumer Protection in Electronic Commerce, then deleted. Ad reward confirmations are deleted when you delete your account.",
      "Information that the law requires us to keep is stored separately for the required period."
@@ -135,7 +136,8 @@
     [
      "6. Advertising",
      "Rewarded ads are provided by Google AdMob, which may use your advertising identifier to show ads. You can reset the advertising identifier or turn off personalized ads in your device settings.",
-     "When you finish a rewarded ad, Google sends our server your account ID and a one-time code so we can confirm the reward. On iOS, the app asks whether you allow tracking. If you don't, ads are still shown but they are not personalized."
+     "When you finish a rewarded ad, Google sends our server your account ID and a one-time code so we can confirm the reward. On iOS, the app asks whether you allow tracking. If you don't, ads are still shown but they are not personalized.",
+     "If you are in the European Economic Area (EEA), the United Kingdom or Switzerland, we ask for your consent through Google's consent form before showing ads. You can play without consenting, and you can change your choice at any time in Settings → Terms & Policies → Privacy Choices."
     ],
     [
      "7. Your rights",
@@ -194,7 +196,7 @@
     ],
     [
      "3. 保管期間と削除",
-     "個人情報はアカウントを削除するまで保管します。アカウントを削除すると、ゲーム記録、ニックネーム、連携情報を直ちに削除し、元に戻すことはできません。AppleトークンはAppleに連携解除を依頼した後に削除します。同じIDが再利用されないよう、アカウントIDと作成日時のみを残し、他の情報とは結び付けません。",
+     "個人情報はアカウントを削除するまで保管します。アカウントを削除すると、ゲーム記録、ニックネーム、連携情報を直ちに削除し、元に戻すことはできません。AppleトークンはAppleに連携解除を依頼した後に削除します。同じIDが再利用されないよう、アカウントIDと作成日時は残しますが、他の情報とは結び付けません。購入記録は下記のとおり法令に基づき別途保管します。",
      "サーバーのセキュリティログは提供事業者の保管期間（最長数週間）を過ぎると自動で削除されます。お問い合わせメールは回答から1年後に削除します。",
      "購入記録（商品、日時、取引番号）は韓国の電子商取引消費者保護法に基づき5年間保管したのち削除します。広告報酬の確認記録はアカウント削除時に一緒に削除します。",
      "法令で保存が求められる情報は、その期間別に保管します。"
@@ -216,7 +218,8 @@
     [
      "6. 広告",
      "リワード広告はGoogle AdMobが提供します。AdMobは広告識別子を使って広告を表示することがあります。端末の設定で広告識別子のリセットやパーソナライズ広告の無効化ができます。",
-     "リワード広告を最後まで見ると、Google がアカウントIDと使い捨ての番号をサーバーに送り、報酬が正しいか確認します。iOS ではアプリのトラッキングを許可するか確認します。許可しなくても広告は表示されますが、パーソナライズ広告ではありません。"
+     "リワード広告を最後まで見ると、Google がアカウントIDと使い捨ての番号をサーバーに送り、報酬が正しいか確認します。iOS ではアプリのトラッキングを許可するか確認します。許可しなくても広告は表示されますが、パーソナライズ広告ではありません。",
+     "欧州経済領域（EEA）、英国、スイスの利用者には、広告を表示する前に Google の同意画面で個人情報の利用への同意をお願いします。同意しなくてもゲームは利用でき、設定 → 規約とポリシー → プライバシー設定からいつでも変更できます。"
     ],
     [
      "7. 利用者の権利",
@@ -275,7 +278,7 @@
     ],
     [
      "3. 保存與刪除",
-     "我們會保存你的資料直到你刪除帳號。刪除時，我們會立即清除遊戲紀錄、暱稱與登入綁定，且無法復原。Apple 權杖會在要求 Apple 撤銷後清除。為避免帳號ID被重複使用，只保留帳號ID及其建立時間，且不會與任何其他資料連結。",
+     "我們會保存你的資料直到你刪除帳號。刪除時，我們會立即清除遊戲紀錄、暱稱與登入綁定，且無法復原。Apple 權杖會在要求 Apple 撤銷後清除。為避免帳號ID被重複使用，會保留帳號ID及其建立時間，且不會與任何其他資料連結。購買紀錄則依法令另行保存，如下所述。",
      "伺服器安全紀錄會在服務供應商的保存期限（最長數週）後自動刪除。聯絡用電子郵件會在回覆後一年刪除。",
      "購買紀錄（商品、時間、交易編號）依韓國《電子商務消費者保護法》保存 5 年後刪除。廣告獎勵確認紀錄會在刪除帳號時一併刪除。",
      "法律規定必須保存的資料，會在規定期間內分開保存。"
@@ -297,7 +300,8 @@
     [
      "6. 廣告",
      "獎勵廣告由 Google AdMob 提供，AdMob 可能使用你的廣告識別碼來顯示廣告。你可以在裝置設定中重設廣告識別碼或關閉個人化廣告。",
-     "看完獎勵廣告後，Google 會將帳號 ID 與一次性編號傳送到伺服器，以確認獎勵是否正常。在 iOS 上，遊戲會詢問是否允許追蹤。不允許時仍會顯示廣告，但不是個人化廣告。"
+     "看完獎勵廣告後，Google 會將帳號 ID 與一次性編號傳送到伺服器，以確認獎勵是否正常。在 iOS 上，遊戲會詢問是否允許追蹤。不允許時仍會顯示廣告，但不是個人化廣告。",
+     "若你位於歐洲經濟區（EEA）、英國或瑞士，我們會在顯示廣告前透過 Google 的同意視窗徵求你的同意。不同意也可以遊玩，並可隨時在 設定 → 條款與政策 → 隱私權選項 中變更。"
     ],
     [
      "7. 你的權利",
@@ -356,7 +360,7 @@
     ],
     [
      "3. 保存与删除",
-     "我们会保存你的信息直到你删除账号。删除时，我们会立即清除游戏记录、昵称与登录绑定，且无法恢复。Apple 令牌会在要求 Apple 撤销后清除。为避免账号ID被重复使用，只保留账号ID及其建立时间，且不会与任何其他信息关联。",
+     "我们会保存你的信息直到你删除账号。删除时，我们会立即清除游戏记录、昵称与登录绑定，且无法恢复。Apple 令牌会在要求 Apple 撤销后清除。为避免账号ID被重复使用，会保留账号ID及其建立时间，且不会与任何其他信息关联。购买记录则依法律另行保存，如下所述。",
      "服务器安全记录会在服务提供商的保存期限（最长数周）后自动删除。联系用电子邮件会在回复后一年删除。",
      "购买记录（商品、时间、交易编号）依韩国《电子商务消费者保护法》保存 5 年后删除。广告奖励确认记录会在删除账号时一并删除。",
      "法律规定必须保存的信息，会在规定期间内分开保存。"
@@ -378,7 +382,8 @@
     [
      "6. 广告",
      "奖励广告由 Google AdMob 提供，AdMob 可能使用你的广告标识符来显示广告。你可以在设备设置中重置广告标识符或关闭个性化广告。",
-     "看完激励广告后，Google 会将账号 ID 与一次性编号发送到服务器，以确认奖励是否正常。在 iOS 上，游戏会询问是否允许跟踪。不允许时仍会显示广告，但不是个性化广告。"
+     "看完激励广告后，Google 会将账号 ID 与一次性编号发送到服务器，以确认奖励是否正常。在 iOS 上，游戏会询问是否允许跟踪。不允许时仍会显示广告，但不是个性化广告。",
+     "若你位于欧洲经济区（EEA）、英国或瑞士，我们会在显示广告前通过 Google 的同意窗口征求你的同意。不同意也可以游玩，并可随时在 设置 → 条款与政策 → 隐私选项 中更改。"
     ],
     [
      "7. 你的权利",
@@ -437,7 +442,7 @@
     ],
     [
      "3. Conservación y eliminación",
-     "Conservamos tu información hasta que elimines tu cuenta. Al eliminarla, borramos de inmediato tus registros del juego, tu apodo y tus inicios de sesión vinculados, y no se puede deshacer. El token de Apple se borra después de pedir a Apple que lo revoque. Solo conservamos el ID de cuenta y su fecha de creación para que el ID nunca se reutilice; no se vinculan con ninguna otra información.",
+     "Conservamos tu información hasta que elimines tu cuenta. Al eliminarla, borramos de inmediato tus registros del juego, tu apodo y tus inicios de sesión vinculados, y no se puede deshacer. El token de Apple se borra después de pedir a Apple que lo revoque. Conservamos el ID de cuenta y su fecha de creación para que el ID nunca se reutilice; no se vinculan con ninguna otra información. Los registros de compra se conservan por separado según exige la ley, como se indica a continuación.",
      "Los registros de seguridad del servidor se eliminan automáticamente tras el período de conservación del proveedor (unas semanas como máximo). Los correos de consulta se eliminan un año después de responderlos.",
      "Los registros de compra (producto, hora, ID de transacción) se conservan 5 años según la Ley coreana de protección del consumidor en el comercio electrónico y después se eliminan. Las confirmaciones de anuncios se eliminan al borrar la cuenta.",
      "La información que la ley nos obliga a conservar se guarda por separado durante el período exigido."
@@ -459,7 +464,8 @@
     [
      "6. Publicidad",
      "Los anuncios con recompensa los proporciona Google AdMob, que puede usar tu identificador de publicidad para mostrar anuncios. Puedes restablecer el identificador de publicidad o desactivar los anuncios personalizados en los ajustes de tu dispositivo.",
-     "Al terminar un anuncio con recompensa, Google envía a nuestro servidor tu ID de cuenta y un código de un solo uso para confirmar la recompensa. En iOS, la app pregunta si permites el seguimiento. Si no lo permites, se siguen mostrando anuncios, pero no personalizados."
+     "Al terminar un anuncio con recompensa, Google envía a nuestro servidor tu ID de cuenta y un código de un solo uso para confirmar la recompensa. En iOS, la app pregunta si permites el seguimiento. Si no lo permites, se siguen mostrando anuncios, pero no personalizados.",
+     "Si estás en el Espacio Económico Europeo (EEE), el Reino Unido o Suiza, te pedimos tu consentimiento mediante el formulario de Google antes de mostrar anuncios. Puedes jugar sin dar tu consentimiento y cambiar tu elección en cualquier momento en Ajustes → Términos y políticas → Opciones de privacidad."
     ],
     [
      "7. Tus derechos",
