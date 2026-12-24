@@ -11,7 +11,9 @@
       "로그인 연동 시: 구글 또는 애플 계정의 고유 식별자와 이메일 주소 (애플 \"이메일 가리기\"를 고르면 애플이 만든 전달용 주소)",
       "애플 로그인 연동 시: 애플이 발급한 갱신 토큰(refresh token) — 암호화해 보관",
       "게임 기록: 진행 상황, 보유 아이템과 재화, 습격 팀과 전투 기록, 우편 수령 기록, 구매 기록",
+      "결제 시: 스토어의 거래 번호(Google Play 구매 토큰은 암호화 해시로 바꿔 보관), 상품, 시각, 결제 환경. 카드 번호 등 결제 수단 정보는 받지 않습니다.",
       "자동 수집: 접속 시 IP 주소와 요청 기록(서버 보안 로그), 광고 식별자(광고를 볼 때 광고 서비스가 수집)",
+      "광고 보상 확인: 보상형 광고를 끝까지 보면 Google이 계정 ID와 광고마다 만든 1회용 번호를 서버로 보냅니다(광고 거래 번호, 시각 보관).",
       "문의 시: 이용자가 보낸 메일 주소와 내용, 메일에 함께 담기는 계정 ID · 앱 버전 · 기기 모델 · OS 버전"
      ]
     ],
@@ -20,6 +22,8 @@
      [
       "계정 만들기와 로그인, 여러 기기에서 같은 계정 이어 하기",
       "게임 진행 저장, 아이템 지급, 다른 이용자와의 습격 대전",
+      "결제 확인과 상품 지급, 같은 결제의 중복 지급 방지",
+      "광고 보상 확인과 같은 광고의 중복 지급 방지",
       "부정 이용 방지와 서버 보안",
       "문의 답변과 공지",
       "애플 갱신 토큰: 계정 삭제나 애플 연동 해제 때 애플에 연결 끊기를 요청하기 위해서만 사용"
@@ -29,6 +33,7 @@
      "3. 보유 기간과 파기",
      "개인정보는 계정을 삭제할 때까지 보유합니다. 계정을 삭제하면 게임 기록, 닉네임, 연동 정보를 바로 지우며 되돌릴 수 없습니다. 애플 토큰은 애플에 연결 끊기를 요청한 뒤 지웁니다. 다른 사람이 같은 ID를 쓰지 않도록 계정 ID와 만든 시각만 남기며, 다른 정보와 연결되지 않습니다.",
      "서버 보안 로그는 서비스 제공자의 보관 기간(최대 수 주)이 지나면 자동으로 지워집니다. 문의 메일은 답변 후 1년이 지나면 지웁니다.",
+     "결제 기록(상품, 시각, 거래 번호)은 전자상거래 등에서의 소비자보호에 관한 법률에 따라 5년간 보관한 뒤 지웁니다. 광고 보상 확인 기록은 계정을 삭제할 때 함께 지웁니다.",
      "법령이 보관을 요구하는 정보는 그 기간 동안 따로 보관합니다."
     ],
     [
@@ -39,15 +44,16 @@
      "5. 처리 위탁과 국외 이전",
      "게임 운영을 위해 아래 회사에 처리를 맡기며, 정보는 해당 회사의 국외 서버(미국 등)에 저장될 수 있습니다. 정보는 게임을 이용할 때 네트워크로 전송되며 계정 삭제 시까지 또는 각 회사의 보관 기간 동안 보관됩니다.",
      [
-      "Google LLC (미국): 로그인과 계정 관리(Firebase Authentication), 구글 로그인, 광고(AdMob)",
+      "Google LLC (미국): 로그인과 계정 관리(Firebase Authentication), 구글 로그인, 광고(AdMob), Google Play 결제 확인",
       "Cloudflare, Inc. (미국): 게임 서버와 데이터베이스",
-      "Apple Inc. (미국): 애플 로그인"
+      "Apple Inc. (미국): 애플 로그인, App Store 결제 확인"
      ],
      "국외 이전을 원하지 않으면 계정을 삭제할 수 있으나, 이 경우 게임을 이용할 수 없습니다."
     ],
     [
      "6. 광고",
-     "보상형 광고는 Google AdMob이 제공합니다. AdMob은 광고 식별자를 이용해 광고를 보여 줄 수 있습니다. 기기 설정에서 광고 식별자를 재설정하거나 맞춤 광고를 끌 수 있습니다."
+     "보상형 광고는 Google AdMob이 제공합니다. AdMob은 광고 식별자를 이용해 광고를 보여 줄 수 있습니다. 기기 설정에서 광고 식별자를 재설정하거나 맞춤 광고를 끌 수 있습니다.",
+     "보상형 광고를 끝까지 보면 Google이 계정 ID와 1회용 번호를 서버로 보내 보상이 정상인지 확인합니다. iOS에서는 앱 추적 허용 여부를 묻습니다. 허용하지 않아도 광고는 나오지만 맞춤 광고가 아닙니다."
     ],
     [
      "7. 이용자의 권리",
@@ -87,7 +93,9 @@
       "If you link sign-in: the unique identifier and email address of your Google or Apple account (if you choose Apple's \"Hide My Email\", the relay address Apple creates)",
       "If you link Apple sign-in: the refresh token issued by Apple, stored encrypted",
       "Game records: progress, items and currencies, raid teams and battle logs, mail claim records, purchase records",
+      "When you make a purchase: the store's transaction ID (Google Play purchase tokens are stored only as a cryptographic hash), product, time and store environment. We never receive card numbers or other payment details.",
       "Collected automatically: IP address and request logs (server security logs), advertising identifier (collected by the ad service when you watch ads)",
+      "Rewarded ad confirmation: when you finish a rewarded ad, Google sends our server your account ID and a one-time code created for that ad (we keep the ad transaction ID and time).",
       "When you contact us: your email address and message, plus the account ID, app version, device model and OS version included in the email"
      ]
     ],
@@ -96,6 +104,8 @@
      [
       "Creating accounts, signing in, and continuing the same account on several devices",
       "Saving game progress, granting items, and raid matches with other players",
+      "Verifying purchases, delivering items and preventing the same purchase from being granted twice",
+      "Confirming ad rewards and preventing the same ad from being rewarded twice",
       "Preventing abuse and keeping the server secure",
       "Answering inquiries and sending notices",
       "Apple refresh token: used only to ask Apple to revoke access when you delete your account or unlink Apple"
@@ -105,6 +115,7 @@
      "3. Retention and deletion",
      "We keep your information until you delete your account. When you delete it, we immediately erase your game records, nickname and linked sign-ins, and this cannot be undone. The Apple token is erased after we ask Apple to revoke it. Only the account ID and its creation time are kept, so that the ID is never reused; they are not linked to any other information.",
      "Server security logs are deleted automatically after the provider's retention period (a few weeks at most). Inquiry emails are deleted one year after we answer.",
+     "Purchase records (product, time, transaction ID) are kept for 5 years as required by the Korean Act on Consumer Protection in Electronic Commerce, then deleted. Ad reward confirmations are deleted when you delete your account.",
      "Information that the law requires us to keep is stored separately for the required period."
     ],
     [
@@ -115,15 +126,16 @@
      "5. Service providers and international transfer",
      "We use the companies below to run the Game. Your information may be stored on their servers outside your country (such as in the United States). It is sent over the network while you use the Game and kept until you delete your account or for each company's retention period.",
      [
-      "Google LLC (USA): sign-in and account management (Firebase Authentication), Google Sign-In, ads (AdMob)",
+      "Google LLC (USA): sign-in and account management (Firebase Authentication), Google Sign-In, ads (AdMob), Google Play purchase verification",
       "Cloudflare, Inc. (USA): game server and database",
-      "Apple Inc. (USA): Sign in with Apple"
+      "Apple Inc. (USA): Sign in with Apple, App Store purchase verification"
      ],
      "If you do not want this transfer, you can delete your account, but you will no longer be able to play."
     ],
     [
      "6. Advertising",
-     "Rewarded ads are provided by Google AdMob, which may use your advertising identifier to show ads. You can reset the advertising identifier or turn off personalized ads in your device settings."
+     "Rewarded ads are provided by Google AdMob, which may use your advertising identifier to show ads. You can reset the advertising identifier or turn off personalized ads in your device settings.",
+     "When you finish a rewarded ad, Google sends our server your account ID and a one-time code so we can confirm the reward. On iOS, the app asks whether you allow tracking. If you don't, ads are still shown but they are not personalized."
     ],
     [
      "7. Your rights",
@@ -162,7 +174,9 @@
       "ログイン連携時：GoogleまたはAppleアカウントの固有識別子とメールアドレス（Appleの「メールを非公開」を選んだ場合はAppleが作成した転送用アドレス）",
       "Appleログイン連携時：Appleが発行したリフレッシュトークン（暗号化して保管）",
       "ゲーム記録：進行状況、所持アイテムと通貨、襲撃チームと戦闘記録、郵便の受取記録、購入記録",
+      "購入時: ストアの取引番号（Google Play の購入トークンは暗号ハッシュに変えて保管）、商品、日時、購入環境。カード番号などの支払い情報は受け取りません。",
       "自動で収集：接続時のIPアドレスとリクエスト記録（サーバーのセキュリティログ）、広告識別子（広告視聴時に広告サービスが収集）",
+      "広告報酬の確認: リワード広告を最後まで見ると、Google がアカウントIDと広告ごとに作った使い捨ての番号をサーバーに送ります（広告の取引番号と日時を保管）。",
       "お問い合わせ時：送信されたメールアドレスと内容、メールに含まれるアカウントID・アプリのバージョン・端末モデル・OSバージョン"
      ]
     ],
@@ -171,6 +185,8 @@
      [
       "アカウントの作成とログイン、複数の端末での同じアカウントの引き継ぎ",
       "ゲーム進行の保存、アイテムの付与、他の利用者との襲撃対戦",
+      "購入の確認と商品の付与、同じ購入の二重付与の防止",
+      "広告報酬の確認と同じ広告の二重付与の防止",
       "不正利用の防止とサーバーの安全確保",
       "お問い合わせへの回答とお知らせ",
       "Appleリフレッシュトークン：アカウント削除またはApple連携解除の際に、Appleへ連携の取り消しを依頼するためだけに使用"
@@ -180,6 +196,7 @@
      "3. 保管期間と削除",
      "個人情報はアカウントを削除するまで保管します。アカウントを削除すると、ゲーム記録、ニックネーム、連携情報を直ちに削除し、元に戻すことはできません。AppleトークンはAppleに連携解除を依頼した後に削除します。同じIDが再利用されないよう、アカウントIDと作成日時のみを残し、他の情報とは結び付けません。",
      "サーバーのセキュリティログは提供事業者の保管期間（最長数週間）を過ぎると自動で削除されます。お問い合わせメールは回答から1年後に削除します。",
+     "購入記録（商品、日時、取引番号）は韓国の電子商取引消費者保護法に基づき5年間保管したのち削除します。広告報酬の確認記録はアカウント削除時に一緒に削除します。",
      "法令で保存が求められる情報は、その期間別に保管します。"
     ],
     [
@@ -190,15 +207,16 @@
      "5. 委託と国外移転",
      "本ゲームの運営のため、以下の会社に取り扱いを委託しており、情報はその会社の国外サーバー（米国など）に保存されることがあります。情報はゲーム利用時にネットワーク経由で送信され、アカウント削除まで、または各社の保管期間の間保管されます。",
      [
-      "Google LLC（米国）：ログインとアカウント管理（Firebase Authentication）、Googleログイン、広告（AdMob）",
+      "Google LLC（米国）：ログインとアカウント管理（Firebase Authentication）、Googleログイン、広告（AdMob）、Google Play の購入確認",
       "Cloudflare, Inc.（米国）：ゲームサーバーとデータベース",
-      "Apple Inc.（米国）：Appleでサインイン"
+      "Apple Inc.（米国）：Appleでサインイン、App Store の購入確認"
      ],
      "国外移転を望まない場合はアカウントを削除できますが、その場合は本ゲームを利用できなくなります。"
     ],
     [
      "6. 広告",
-     "リワード広告はGoogle AdMobが提供します。AdMobは広告識別子を使って広告を表示することがあります。端末の設定で広告識別子のリセットやパーソナライズ広告の無効化ができます。"
+     "リワード広告はGoogle AdMobが提供します。AdMobは広告識別子を使って広告を表示することがあります。端末の設定で広告識別子のリセットやパーソナライズ広告の無効化ができます。",
+     "リワード広告を最後まで見ると、Google がアカウントIDと使い捨ての番号をサーバーに送り、報酬が正しいか確認します。iOS ではアプリのトラッキングを許可するか確認します。許可しなくても広告は表示されますが、パーソナライズ広告ではありません。"
     ],
     [
      "7. 利用者の権利",
@@ -237,7 +255,9 @@
       "綁定登入時：Google 或 Apple 帳號的唯一識別碼與電子郵件地址（若選擇 Apple 的「隱藏我的電子郵件」，則為 Apple 產生的轉寄地址）",
       "綁定 Apple 登入時：Apple 核發的更新權杖（加密儲存）",
       "遊戲紀錄：進度、道具與貨幣、襲擊隊伍與戰鬥紀錄、郵件領取紀錄、購買紀錄",
+      "購買時：商店的交易編號（Google Play 購買權杖會轉為加密雜湊後保存）、商品、時間與購買環境。我們不會取得卡號等付款資訊。",
       "自動收集：IP位址與請求紀錄（伺服器安全紀錄）、廣告識別碼（觀看廣告時由廣告服務收集）",
+      "廣告獎勵確認：看完獎勵廣告後，Google 會將帳號 ID 與每則廣告產生的一次性編號傳送到伺服器（保存廣告交易編號與時間）。",
       "聯絡我們時：你的電子郵件地址與內容，以及郵件中附帶的帳號ID、App版本、裝置型號與作業系統版本"
      ]
     ],
@@ -246,6 +266,8 @@
      [
       "建立帳號、登入，以及在多台裝置上延續同一帳號",
       "儲存遊戲進度、發放道具，以及與其他玩家進行襲擊配對",
+      "確認購買並發放商品，防止同一筆購買重複發放",
+      "確認廣告獎勵，防止同一則廣告重複發放",
       "防止濫用並維護伺服器安全",
       "回覆問題與傳送通知",
       "Apple 更新權杖：僅在你刪除帳號或解除 Apple 綁定時，用於要求 Apple 撤銷存取權"
@@ -255,6 +277,7 @@
      "3. 保存與刪除",
      "我們會保存你的資料直到你刪除帳號。刪除時，我們會立即清除遊戲紀錄、暱稱與登入綁定，且無法復原。Apple 權杖會在要求 Apple 撤銷後清除。為避免帳號ID被重複使用，只保留帳號ID及其建立時間，且不會與任何其他資料連結。",
      "伺服器安全紀錄會在服務供應商的保存期限（最長數週）後自動刪除。聯絡用電子郵件會在回覆後一年刪除。",
+     "購買紀錄（商品、時間、交易編號）依韓國《電子商務消費者保護法》保存 5 年後刪除。廣告獎勵確認紀錄會在刪除帳號時一併刪除。",
      "法律規定必須保存的資料，會在規定期間內分開保存。"
     ],
     [
@@ -265,15 +288,16 @@
      "5. 服務供應商與跨境傳輸",
      "我們使用以下公司營運本遊戲。你的資料可能儲存在你所在國家以外（例如美國）的伺服器上。資料會在你使用本遊戲時透過網路傳送，並保存至你刪除帳號為止，或依各公司的保存期限保存。",
      [
-      "Google LLC（美國）：登入與帳號管理（Firebase Authentication）、Google 登入、廣告（AdMob）",
+      "Google LLC（美國）：登入與帳號管理（Firebase Authentication）、Google 登入、廣告（AdMob）、Google Play 購買確認",
       "Cloudflare, Inc.（美國）：遊戲伺服器與資料庫",
-      "Apple Inc.（美國）：透過 Apple 登入"
+      "Apple Inc.（美國）：透過 Apple 登入、App Store 購買確認"
      ],
      "若你不希望資料被傳輸，可以刪除帳號，但將無法再遊玩本遊戲。"
     ],
     [
      "6. 廣告",
-     "獎勵廣告由 Google AdMob 提供，AdMob 可能使用你的廣告識別碼來顯示廣告。你可以在裝置設定中重設廣告識別碼或關閉個人化廣告。"
+     "獎勵廣告由 Google AdMob 提供，AdMob 可能使用你的廣告識別碼來顯示廣告。你可以在裝置設定中重設廣告識別碼或關閉個人化廣告。",
+     "看完獎勵廣告後，Google 會將帳號 ID 與一次性編號傳送到伺服器，以確認獎勵是否正常。在 iOS 上，遊戲會詢問是否允許追蹤。不允許時仍會顯示廣告，但不是個人化廣告。"
     ],
     [
      "7. 你的權利",
@@ -312,7 +336,9 @@
       "绑定登录时：Google 或 Apple 账号的唯一标识符与电子邮件地址（若选择 Apple 的“隐藏我的电子邮件”，则为 Apple 生成的转发地址）",
       "绑定 Apple 登录时：Apple 签发的刷新令牌（加密保存）",
       "游戏记录：进度、道具与货币、袭击队伍与战斗记录、邮件领取记录、购买记录",
+      "购买时：商店的交易编号（Google Play 购买令牌会转为加密哈希后保存）、商品、时间与购买环境。我们不会获取卡号等支付信息。",
       "自动收集：IP地址与请求记录（服务器安全记录）、广告标识符（观看广告时由广告服务收集）",
+      "广告奖励确认：看完激励广告后，Google 会将账号 ID 与每条广告生成的一次性编号发送到服务器（保存广告交易编号与时间）。",
       "联系我们时：你的电子邮件地址与内容，以及邮件中附带的账号ID、App版本、设备型号与操作系统版本"
      ]
     ],
@@ -321,6 +347,8 @@
      [
       "建立账号、登录，以及在多台设备上延续同一账号",
       "保存游戏进度、发放道具，以及与其他玩家进行袭击配对",
+      "确认购买并发放商品，防止同一笔购买重复发放",
+      "确认广告奖励，防止同一条广告重复发放",
       "防止滥用并维护服务器安全",
       "回复问题与发送通知",
       "Apple 刷新令牌：仅在你删除账号或解除 Apple 绑定时，用于要求 Apple 撤销访问权"
@@ -330,6 +358,7 @@
      "3. 保存与删除",
      "我们会保存你的信息直到你删除账号。删除时，我们会立即清除游戏记录、昵称与登录绑定，且无法恢复。Apple 令牌会在要求 Apple 撤销后清除。为避免账号ID被重复使用，只保留账号ID及其建立时间，且不会与任何其他信息关联。",
      "服务器安全记录会在服务提供商的保存期限（最长数周）后自动删除。联系用电子邮件会在回复后一年删除。",
+     "购买记录（商品、时间、交易编号）依韩国《电子商务消费者保护法》保存 5 年后删除。广告奖励确认记录会在删除账号时一并删除。",
      "法律规定必须保存的信息，会在规定期间内分开保存。"
     ],
     [
@@ -340,15 +369,16 @@
      "5. 服务提供商与跨境传输",
      "我们使用以下公司运营本游戏。你的信息可能保存在你所在国家以外（例如美国）的服务器上。信息会在你使用本游戏时通过网络发送，并保存至你删除账号为止，或依各公司的保存期限保存。",
      [
-      "Google LLC（美国）：登录与账号管理（Firebase Authentication）、Google 登录、广告（AdMob）",
+      "Google LLC（美国）：登录与账号管理（Firebase Authentication）、Google 登录、广告（AdMob）、Google Play 购买确认",
       "Cloudflare, Inc.（美国）：游戏服务器与数据库",
-      "Apple Inc.（美国）：通过 Apple 登录"
+      "Apple Inc.（美国）：通过 Apple 登录、App Store 购买确认"
      ],
      "若你不希望信息被传输，可以删除账号，但将无法再游玩本游戏。"
     ],
     [
      "6. 广告",
-     "奖励广告由 Google AdMob 提供，AdMob 可能使用你的广告标识符来显示广告。你可以在设备设置中重置广告标识符或关闭个性化广告。"
+     "奖励广告由 Google AdMob 提供，AdMob 可能使用你的广告标识符来显示广告。你可以在设备设置中重置广告标识符或关闭个性化广告。",
+     "看完激励广告后，Google 会将账号 ID 与一次性编号发送到服务器，以确认奖励是否正常。在 iOS 上，游戏会询问是否允许跟踪。不允许时仍会显示广告，但不是个性化广告。"
     ],
     [
      "7. 你的权利",
@@ -387,7 +417,9 @@
       "Si vinculas un inicio de sesión: el identificador único y la dirección de correo de tu cuenta de Google o Apple (si eliges \"Ocultar mi correo\" de Apple, la dirección de reenvío que crea Apple)",
       "Si vinculas el inicio de sesión con Apple: el token de actualización emitido por Apple, guardado cifrado",
       "Registros del juego: progreso, objetos y monedas, equipos de asalto y registros de combate, registros de correo recibido, registros de compras",
+      "Al hacer una compra: el ID de transacción de la tienda (los tokens de compra de Google Play se guardan solo como hash criptográfico), el producto, la hora y el entorno de compra. Nunca recibimos números de tarjeta ni otros datos de pago.",
       "Recopilado automáticamente: dirección IP y registros de solicitudes (registros de seguridad del servidor), identificador de publicidad (lo recopila el servicio de anuncios cuando ves anuncios)",
+      "Confirmación de anuncios con recompensa: al terminar un anuncio con recompensa, Google envía a nuestro servidor tu ID de cuenta y un código de un solo uso creado para ese anuncio (guardamos el ID de transacción del anuncio y la hora).",
       "Cuando nos contactas: tu dirección de correo y tu mensaje, además del ID de cuenta, la versión de la app, el modelo del dispositivo y la versión del sistema operativo incluidos en el correo"
      ]
     ],
@@ -396,6 +428,8 @@
      [
       "Crear cuentas, iniciar sesión y continuar la misma cuenta en varios dispositivos",
       "Guardar el progreso del juego, entregar objetos y emparejar asaltos con otros jugadores",
+      "Verificar compras, entregar los artículos y evitar que una misma compra se entregue dos veces",
+      "Confirmar las recompensas de anuncios y evitar que un mismo anuncio se recompense dos veces",
       "Prevenir abusos y mantener la seguridad del servidor",
       "Responder consultas y enviar avisos",
       "Token de actualización de Apple: solo se usa para pedir a Apple que revoque el acceso cuando eliminas tu cuenta o desvinculas Apple"
@@ -405,6 +439,7 @@
      "3. Conservación y eliminación",
      "Conservamos tu información hasta que elimines tu cuenta. Al eliminarla, borramos de inmediato tus registros del juego, tu apodo y tus inicios de sesión vinculados, y no se puede deshacer. El token de Apple se borra después de pedir a Apple que lo revoque. Solo conservamos el ID de cuenta y su fecha de creación para que el ID nunca se reutilice; no se vinculan con ninguna otra información.",
      "Los registros de seguridad del servidor se eliminan automáticamente tras el período de conservación del proveedor (unas semanas como máximo). Los correos de consulta se eliminan un año después de responderlos.",
+     "Los registros de compra (producto, hora, ID de transacción) se conservan 5 años según la Ley coreana de protección del consumidor en el comercio electrónico y después se eliminan. Las confirmaciones de anuncios se eliminan al borrar la cuenta.",
      "La información que la ley nos obliga a conservar se guarda por separado durante el período exigido."
     ],
     [
@@ -415,15 +450,16 @@
      "5. Proveedores de servicios y transferencia internacional",
      "Usamos las empresas siguientes para operar el Juego. Tu información puede guardarse en sus servidores fuera de tu país (por ejemplo, en Estados Unidos). Se envía por la red mientras usas el Juego y se conserva hasta que elimines tu cuenta o durante el período de conservación de cada empresa.",
      [
-      "Google LLC (EE. UU.): inicio de sesión y gestión de cuentas (Firebase Authentication), inicio de sesión con Google, anuncios (AdMob)",
+      "Google LLC (EE. UU.): inicio de sesión y gestión de cuentas (Firebase Authentication), inicio de sesión con Google, anuncios (AdMob), verificación de compras de Google Play",
       "Cloudflare, Inc. (EE. UU.): servidor del juego y base de datos",
-      "Apple Inc. (EE. UU.): inicio de sesión con Apple"
+      "Apple Inc. (EE. UU.): inicio de sesión con Apple, verificación de compras de App Store"
      ],
      "Si no deseas esta transferencia, puedes eliminar tu cuenta, pero ya no podrás jugar."
     ],
     [
      "6. Publicidad",
-     "Los anuncios con recompensa los proporciona Google AdMob, que puede usar tu identificador de publicidad para mostrar anuncios. Puedes restablecer el identificador de publicidad o desactivar los anuncios personalizados en los ajustes de tu dispositivo."
+     "Los anuncios con recompensa los proporciona Google AdMob, que puede usar tu identificador de publicidad para mostrar anuncios. Puedes restablecer el identificador de publicidad o desactivar los anuncios personalizados en los ajustes de tu dispositivo.",
+     "Al terminar un anuncio con recompensa, Google envía a nuestro servidor tu ID de cuenta y un código de un solo uso para confirmar la recompensa. En iOS, la app pregunta si permites el seguimiento. Si no lo permites, se siguen mostrando anuncios, pero no personalizados."
     ],
     [
      "7. Tus derechos",
@@ -822,7 +858,7 @@
   "zh-CN": "地下城&拼图",
   "es": "Dungeon&Puzzle"
  },
- "EFFECTIVE": "2026-12-11",
+ "EFFECTIVE": "2026-12-24",
  "EFFECTIVE_LABEL": {
   "ko": "시행일",
   "en": "Effective date",
@@ -885,13 +921,15 @@
       "게임 기록: 진행 상황, 영웅, 아이템, 재화(구매한 보석 포함)",
       "닉네임, 습격 팀과 전투 기록, 우편",
       "구글 · 애플 로그인 연동 정보와 애플 갱신 토큰(애플에 연결 끊기를 요청한 뒤 삭제)",
-      "부정 이용 방지 기록"
+      "부정 이용 방지 기록",
+      "광고 보상 확인 기록"
      ]
     ],
     [
      "4. 남는 정보",
      [
       "계정 ID와 만든 시각: 같은 ID가 다시 쓰이지 않도록 남기며, 다른 정보와 연결되지 않습니다.",
+      "결제 기록(상품, 시각, 스토어 거래 번호): 전자상거래 등에서의 소비자보호에 관한 법률에 따라 5년간 보관한 뒤 지웁니다.",
       "서버 보안 로그(IP 주소 등): 서비스 제공자의 보관 기간(최대 수 주)이 지나면 자동으로 지워집니다.",
       "법령이 보관을 요구하는 정보는 그 기간 동안 따로 보관합니다."
      ]
@@ -930,13 +968,15 @@
       "Game data: progress, heroes, items and currencies (including purchased gems)",
       "Nickname, Raid teams and battle records, mail",
       "Linked Google and Apple sign-ins, and the Apple refresh token (deleted after asking Apple to revoke it)",
-      "Anti-cheat records"
+      "Anti-cheat records",
+      "Ad reward confirmation records"
      ]
     ],
     [
      "4. What is kept",
      [
       "Account ID and creation time, so the same ID is never reused. They are not linked to any other data.",
+      "Purchase records (product, time, store transaction ID): kept for 5 years as required by the Korean Act on Consumer Protection in Electronic Commerce, then deleted.",
       "Server security logs (such as IP addresses) are deleted automatically after the provider's retention period (up to a few weeks).",
       "Information that the law requires us to keep is stored separately for the required period."
      ]
@@ -975,13 +1015,15 @@
       "ゲームデータ：進行状況、英雄、アイテム、通貨（購入したジェムを含む）",
       "ニックネーム、襲撃チームと戦闘記録、メール",
       "Google・Appleのログイン連携情報とAppleのリフレッシュトークン（Appleに連携解除を依頼した後に削除）",
-      "不正利用防止の記録"
+      "不正利用防止の記録",
+      "広告報酬の確認記録"
      ]
     ],
     [
      "4. 残る情報",
      [
       "アカウントIDと作成日時：同じIDが再び使われないよう残します。他の情報とは結び付きません。",
+      "購入記録（商品、日時、ストアの取引番号）: 韓国の電子商取引消費者保護法に基づき5年間保管したのち削除します。",
       "サーバーのセキュリティログ（IPアドレスなど）：サービス提供者の保存期間（最大数週間）が過ぎると自動的に削除されます。",
       "法令で保存が求められる情報は、その期間別に保管します。"
      ]
@@ -1020,13 +1062,15 @@
       "遊戲資料：進度、英雄、道具、貨幣（含購買的寶石）",
       "暱稱、襲擊隊伍與戰鬥紀錄、信件",
       "Google・Apple登入綁定資訊與Apple更新權杖（向Apple申請解除連結後刪除）",
-      "防止不當使用的紀錄"
+      "防止不當使用的紀錄",
+      "廣告獎勵確認紀錄"
      ]
     ],
     [
      "4. 會保留的資訊",
      [
       "帳號ID與建立時間：為避免相同ID被重複使用而保留，不會與其他資訊連結。",
+      "購買紀錄（商品、時間、商店交易編號）：依韓國《電子商務消費者保護法》保存 5 年後刪除。",
       "伺服器安全紀錄（IP位址等）：超過服務提供者的保存期間（最多數週）後自動刪除。",
       "法令要求保存的資訊，會在該期間內另行保管。"
      ]
@@ -1065,13 +1109,15 @@
       "游戏数据：进度、英雄、道具、货币（含购买的宝石）",
       "昵称、袭击队伍与战斗记录、邮件",
       "Google・Apple登录绑定信息与Apple刷新令牌（向Apple申请解除关联后删除）",
-      "防止不当使用的记录"
+      "防止不当使用的记录",
+      "广告奖励确认记录"
      ]
     ],
     [
      "4. 会保留的信息",
      [
       "账号ID与创建时间：为避免相同ID被重复使用而保留，不会与其他信息关联。",
+      "购买记录（商品、时间、商店交易编号）：依韩国《电子商务消费者保护法》保存 5 年后删除。",
       "服务器安全日志（IP地址等）：超过服务提供方的保存期限（最多数周）后自动删除。",
       "法律要求保存的信息，会在该期限内另行保管。"
      ]
@@ -1110,13 +1156,15 @@
       "Datos de juego: progreso, héroes, objetos y monedas (incluidas las gemas compradas)",
       "Apodo, equipos y registros de Asalto, correo del juego",
       "Inicios de sesión vinculados de Google y Apple, y el token de actualización de Apple (se elimina tras pedir a Apple que lo revoque)",
-      "Registros de prevención de trampas"
+      "Registros de prevención de trampas",
+      "Registros de confirmación de anuncios con recompensa"
      ]
     ],
     [
      "4. Qué se conserva",
      [
       "El ID de cuenta y la fecha de creación, para que el mismo ID no se reutilice. No se vinculan con ningún otro dato.",
+      "Registros de compra (producto, hora, ID de transacción de la tienda): se conservan 5 años según la Ley coreana de protección del consumidor en el comercio electrónico y después se eliminan.",
       "Los registros de seguridad del servidor (como direcciones IP) se borran automáticamente tras el plazo de conservación del proveedor (unas semanas como máximo).",
       "La información que la ley obliga a conservar se guarda aparte durante el plazo exigido."
      ]
