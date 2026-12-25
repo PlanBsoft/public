@@ -48,6 +48,12 @@
   .game .gname { font-size:1.25rem; margin:0 0 6px; letter-spacing:-0.01em; }
   .game .gname small { font-size:0.85rem; font-weight:600; color:var(--sub); margin-left:8px; }
   .game .desc { color:var(--sub); margin:0; }
+  /* 2026-12-25 스토어 버튼: 출시 전엔 숨김 (아래 STORE · ?store=1 = 미리 보기) */
+  .store { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .store[hidden], .store a[hidden] { display:none; }
+  .store a { display:inline-flex; align-items:center; padding:9px 18px; border:1px solid var(--line); border-radius:10px;
+             background:var(--bg); font-weight:700; text-decoration:none; white-space:nowrap; }
+  .store a:hover { border-color:var(--sub); }
   .info { margin-top:24px; padding-top:20px; border-top:1px solid var(--line); font-size:0.92rem; }
   .info .links { display:flex; flex-wrap:wrap; row-gap:4px; }
   .info .links a { text-decoration:none; font-weight:600; white-space:nowrap; }
@@ -82,6 +88,10 @@
       <img class="logo" src="img/logo.png" alt="Dungeon &amp; Puzzle">
       <h2 class="gname"><span data-t="name">Dungeon&amp;Puzzle</span><small class="en"> Dungeon&amp;Puzzle</small></h2>
       <p class="desc" data-t="game">A dungeon puzzle RPG where matching blocks is how you fight. Gather heroes, grow their skills and go deeper.</p>
+      <div class="store" hidden>
+        <a data-store="ios" href="https://apps.apple.com/app/id6843526772" target="_blank" rel="noopener" hidden>App Store</a>
+        <a data-store="android" href="https://play.google.com/store/apps/details?id=com.planbsoft.dungeonandpuzzle" target="_blank" rel="noopener" hidden>Google Play</a>
+      </div>
       <div class="info">
         <div class="links">
           <a href="dungeonandpuzzle/odds" data-p="odds" data-t="odds">Odds</a><a href="dungeonandpuzzle/terms" data-p="terms" data-t="terms">Terms of Service</a><a href="dungeonandpuzzle/privacy" data-p="privacy" data-t="privacy">Privacy Policy</a>
@@ -149,9 +159,15 @@ document.documentElement.lang = L;
 document.querySelectorAll("[data-t]").forEach(e => e.textContent = T[L][e.dataset.t]);
 if (T[L].name === T.en.name) document.querySelector(".gname .en").remove();     // 이름이 영어와 같으면 (영어 · 스페인어) 영어 이름 줄 뺌
 document.querySelectorAll("[data-p]").forEach(e => e.href = `dungeonandpuzzle/${e.dataset.p}?lang=${L}`);
+// 스토어 버튼: 출시한 스토어만 true 로 (2026-12-25 둘 다 출시 전) · 주소 끝 ?store=1 이면 미리 보기로 둘 다 보임
+const STORE = { ios: false, android: false };
+const preview = new URLSearchParams(location.search).get("store") === "1";
+let anyStore = false;
+document.querySelectorAll("[data-store]").forEach(a => { if (STORE[a.dataset.store] || preview) { a.hidden = false; anyStore = true; } });
+document.querySelector(".store").hidden = !anyStore;
 const sel = document.querySelector(".lang");
 sel.value = L;
-sel.onchange = () => { location.search = "?lang=" + sel.value; };
+sel.onchange = () => { location.search = "?lang=" + sel.value + (preview ? "&store=1" : ""); };
 </script>
 </body>
 </html>
